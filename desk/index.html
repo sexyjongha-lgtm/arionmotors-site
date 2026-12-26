@@ -340,6 +340,12 @@ h1,h2,h3,h4,p,figure{margin:0}
 .sum-actions{display:flex; flex-direction:column; gap:8px; margin-top:16px}
 .sum-actions .btn{width:100%}
 .sum-note{margin:10px 0 0; font-size:11.5px; color:var(--quiet); line-height:1.5}
+.sum-interim{display:block; margin-top:8px; padding:9px 11px; border-radius:12px; border:1px solid var(--danger); border-left:4px solid var(--danger); background:var(--danger-bg); color:var(--text); font-size:12px; font-weight:700; line-height:1.5}
+.sum-interim b{color:var(--danger)}
+.sum-interim .acct{display:block; margin-top:3px; font-weight:800}
+.interim-flag{display:flex; flex-direction:column; gap:3px; margin:0; padding:8px 10px; border-radius:10px; border:1px solid var(--danger); border-left:4px solid var(--danger); background:var(--danger-bg); color:var(--text); font-size:12px; line-height:1.5}
+.interim-flag b{color:var(--danger); font-weight:800}
+.interim-flag .acct{font-weight:700}
 
 /* ── 버튼 ── */
 .btn{
@@ -507,6 +513,10 @@ a.btn{text-decoration:none}
 .ps-bal b{font-size:14px}
 .ps-foot{margin-top:12px; padding-top:8px; border-top:1px solid #CCD0D5; font-size:9px; color:#555; line-height:1.55}
 .ps-foot p{margin:0}
+.ps-interim{margin-top:12px; padding:8px 12px; border:1.5px solid #B42318; border-left:5px solid #B42318; border-radius:3px; background:#FDF1EF; break-inside:avoid}
+.ps-interim p{margin:0}
+.ps-interim-t{font-size:11.5px; font-weight:800; color:#B42318; line-height:1.5}
+.ps-interim-a{margin-top:2px !important; font-size:11px; font-weight:700; color:#111214; line-height:1.5}
 
 /* ── 상단 배너 (로고 + 대표 스튜디오 화보 1장) ── */
 .desk-hero{margin:0 0 16px; border-radius:var(--r-lg); overflow:hidden; background:#0C0D10; border:1px solid rgb(255 255 255 / .08); box-shadow:var(--shadow)}
@@ -824,6 +834,7 @@ a.btn{text-decoration:none}
           </div>
           <div class="field">
             <span>중도금 <small>(차량 출고 시 · 기아 출고 차량가 자동)</small></span>
+            <p class="interim-flag" id="interimFlag"><b>중요 · 차량 출고 시 필수 입금</b>[중요] 기아에서 차량 출고 시 중도금(차량 금액)을 반드시 입금해 주셔야 합니다.<span class="acct">입금 계좌: 기업은행 070-4242-5432 · 예금주: 아리온모터스 최종하</span></p>
             <div class="money-input"><input type="text" id="fInterim" inputmode="numeric" aria-label="중도금"><span>원</span></div>
             <div class="quick-chips" id="interimChips">
               <button type="button" class="qchip" data-interim="vehicle">차량가</button>
@@ -880,7 +891,7 @@ a.btn{text-decoration:none}
           </div>
           <a class="btn btn-ghost btn-sm" id="kkebiPdfLink" href="prompt:방금 만든 견적서 PDF를 깨비한테 보내 줘.">깨비한테 PDF 보내기</a>
         </div>
-        <p class="sum-note" id="sumNote"><b>보관하기</b> = 계약 전 상담 고객을 이번 달 보관 폴더에 저장<br><b>계약금 입금 완료</b> = 이번 달 계약건 · 차종 폴더에 저장<br>금액 단위 원 · 아리온 특장 시공비는 부가세 포함입니다.<br>상담 09:00 ~ 20:00 · 수원 전시장 사전 예약제 11:00 ~ 18:00 · 대표전화 010-5684-0969</p>
+        <p class="sum-note" id="sumNote"><b>보관하기</b> = 계약 전 상담 고객을 이번 달 보관 폴더에 저장<br><b>계약금 입금 완료</b> = 이번 달 계약건 · 차종 폴더에 저장<br>금액 단위 원 · 아리온 특장 시공비는 부가세 포함입니다.<br>상담 09:00 ~ 20:00 · 수원 전시장 사전 예약제 11:00 ~ 18:00 · 대표전화 010-5684-0969<br><span class="sum-interim" id="sumInterim"><b>[중요]</b> 기아에서 차량 출고 시 중도금(차량 금액)을 반드시 입금해 주셔야 합니다.<span class="acct">입금 계좌: 기업은행 070-4242-5432 · 예금주: 아리온모터스 최종하</span></span></p>
       </div>
     </aside>
   </section>
@@ -1343,6 +1354,11 @@ a.btn{text-decoration:none}
   var KKEBI_PHONE_DISPLAY = '010-5684-0969';
   var KKEBI_PHONE_DIGITS = '01056840969';
 
+  /* 중도금 중요 안내 · 입금 계좌 — 견적서 · 문자 · 메일 본문에 항상 들어간다 */
+  var INTERIM_NOTICE = '[중요] 기아에서 차량 출고 시 중도금(차량 금액)을 반드시 입금해 주셔야 합니다.';
+  var BANK_ACCOUNT = '기업은행 070-4242-5432 · 예금주: 아리온모터스 최종하';
+  var BANK_ACCOUNT_LINE = '입금 계좌: ' + BANK_ACCOUNT;
+
   function fmtPhonePretty(phone){
     var d = digitsOnly(phone);
     if(!d) return '';
@@ -1382,6 +1398,9 @@ a.btn{text-decoration:none}
       '상태: ' + (hold ? '보관' : '계약 완료')
     ];
     if(rec.vehreg) lines.push('차량번호: ' + rec.vehreg);
+    lines.push('중도금: ' + fmtWon(t.interim || 0) + ' (차량 출고 시)');
+    lines.push(INTERIM_NOTICE);
+    lines.push(BANK_ACCOUNT_LINE);
     lines.push((hold ? '보관번호: ' : '계약번호: ') + (rec.id || '-'));
     return lines.join('\n');
   }
@@ -2473,6 +2492,10 @@ a.btn{text-decoration:none}
         '<section class="ps-memo"><h2>특약 · 작업 메모</h2><p>' + esc(doc.memo || '—') + '</p></section>' +
         '<section class="ps-total">' + totalHTML + '</section>' +
       '</div>' +
+      '<section class="ps-interim">' +
+        '<p class="ps-interim-t">' + esc(INTERIM_NOTICE) + '</p>' +
+        '<p class="ps-interim-a">' + esc(BANK_ACCOUNT_LINE) + '</p>' +
+      '</section>' +
       '<footer class="ps-foot">' +
         '<p>아리온모터스 · 대표 최종하 · 사업자등록번호 212-22-98768 · 대표전화 010-5684-0969</p>' +
         '<p>사업장 경기도 용인시 처인구 포곡읍 석성로 1041-2, 3동 1층 · 수원 전시장 경기도 수원시 권선구 호매실로 90번길 24 프리마비즈타워 105, 106</p>' +
@@ -3266,6 +3289,7 @@ a.btn{text-decoration:none}
     rows += '<div><dt>제목</dt><dd>' + esc(emailQuoteSubject()) + '</dd></div>';
     rows += '<div><dt>첨부</dt><dd>' + esc(emailPdfFileName()) + ' (견적서 PDF)</dd></div>';
     rows += '<div><dt>견적 합계</dt><dd>' + fmtWon(c.total) + '</dd></div>';
+    rows += '<div><dt>중도금 안내</dt><dd>' + esc(INTERIM_NOTICE) + '<br>' + esc(BANK_ACCOUNT_LINE) + '</dd></div>';
     $('emailConfirmRows').innerHTML = rows;
     $('emailErr').hidden = true; $('emailErr').textContent = '';
     $('emailOk').hidden = true; $('emailOk').textContent = '';
