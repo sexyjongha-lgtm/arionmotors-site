@@ -586,7 +586,13 @@ ul,ol{padding:0;list-style:none}
 .sum-tip{font-size:11.5px;line-height:1.55;color:var(--faint);margin-top:2px}
 .sum-info{margin-top:10px;padding:11px 13px;border-radius:2px;background:rgba(229,231,235,.04);border:1px solid var(--line);display:flex;flex-direction:column;gap:4px;font-size:12px;line-height:1.5;color:var(--muted)}
 .sum-info strong{color:var(--text-2);font-weight:600;margin-right:5px}
-#summary, #sumBody, #sumVehicle, #sumRows, #sumOpts, #sumIncList, #sumTotal, .sum-note, .sum-info, .sum-tip{ -webkit-user-select:text; user-select:text }
+.sum-deposit{margin-top:12px;padding:13px 14px;border-radius:2px;background:rgba(232,194,122,.10);border:1px solid rgba(232,194,122,.55);box-shadow:inset 3px 0 0 #E8C27A;display:flex;flex-direction:column;gap:5px}
+.sum-deposit-msg{margin:0;font-size:13px;line-height:1.55;font-weight:600;color:#F5E3BF;letter-spacing:.002em}
+.sum-deposit-msg strong{color:#FFE9B8;font-weight:700}
+.sum-deposit-acct{margin:0;padding-top:6px;border-top:1px dashed rgba(232,194,122,.35);font-size:13px;line-height:1.55;color:var(--text-2);font-variant-numeric:tabular-nums}
+.sum-deposit-acct strong{font-family:var(--font-display);font-size:16px;font-weight:600;letter-spacing:.01em;color:#FFE9B8;margin:0 3px;white-space:nowrap}
+.sum-deposit-lbl{display:inline-block;margin-right:2px;padding:1px 6px;border-radius:2px;background:#E8C27A;color:#0A0C10;font-size:11px;font-weight:700;line-height:1.6;letter-spacing:.02em}
+#summary, #sumBody, #sumVehicle, #sumRows, #sumOpts, #sumIncList, #sumTotal, .sum-note, .sum-info, .sum-tip, .sum-deposit{ -webkit-user-select:text; user-select:text }
 
 /* ── 원차량(기아 카니발 9인승) 선택 ── */
 .kia-source{grid-template-columns:minmax(0,1fr)}
@@ -1842,6 +1848,10 @@ ul,ol{padding:0;list-style:none}
               </div>
               <strong id="sumTotal" aria-live="polite">0만 원</strong>
               <small id="sumTotalNote">원차량을 고르면 차량 가격이 합산됩니다 · 원차량·특장 모두 부가세 포함 기준</small>
+            </div>
+            <div class="sum-deposit" id="sumDeposit" role="note" aria-label="중도금 입금 안내">
+              <p class="sum-deposit-msg">[중요] 기아에서 차량 출고 시 <strong>중도금(차량 금액)</strong>을 반드시 입금해 주셔야 합니다.</p>
+              <p class="sum-deposit-acct"><span class="sum-deposit-lbl">입금 계좌</span> 기업은행 <strong>070-4242-5432</strong> · 예금주: 아리온모터스 최종하</p>
             </div>
             <div class="sum-actions">
               <button class="btn btn-silver" type="button" id="copyBtn">
@@ -3693,6 +3703,10 @@ ul,ol{padding:0;list-style:none}
     L.push('※ 예상 견적이며 실제 금액은 상담 시 확정됩니다.');
     L.push('※ 합법 구조변경(튜닝승인)은 한국교통안전공단 사이버검사소 절차에 따라 진행합니다.');
     L.push('');
+    L.push('━━━ 중요 안내 ━━━');
+    L.push('[중요] 기아에서 차량 출고 시 중도금(차량 금액)을 반드시 입금해 주셔야 합니다.');
+    L.push('입금 계좌: 기업은행 070-4242-5432 · 예금주: 아리온모터스 최종하');
+    L.push('');
     L.push('문의: 010-5684-0969 (상담 09:00~20:00 · 수원 전시장 사전 예약제 11:00~18:00)');
     L.push('수원 전시장: 경기도 수원시 권선구 호매실로 90번길 24 프리마비즈타워 지식산업센터 105, 106');
     L.push('화성 공장: 경기도 화성시 팔탄면 월문리 39-11');
@@ -3737,6 +3751,10 @@ ul,ol{padding:0;list-style:none}
     L.push('■ 총 예상 견적');
     L.push(' · ' + fmtMan(c.total) + ' (' + fmtFull(c.total) + ') · 부가세 포함');
     L.push('');
+    L.push('■ 중요 안내');
+    L.push(' · [중요] 기아에서 차량 출고 시 중도금(차량 금액)을 반드시 입금해 주셔야 합니다.');
+    L.push(' · 입금 계좌: 기업은행 070-4242-5432 · 예금주: 아리온모터스 최종하');
+    L.push('');
     L.push('■ 연락처 · 상담 메모 (아래에 적어 주세요)');
     L.push(' · 성함:');
     L.push(' · 연락처:');
@@ -3777,6 +3795,8 @@ ul,ol{padding:0;list-style:none}
       L.push('기아 순정 선택품목(' + kv.opts.length + '): ' + knames.join(', '));
     }
     L.push('총 예상 견적: ' + fmtMan(c.total) + ' (' + fmtFull(c.total) + ') · 부가세 포함');
+    L.push('[중요] 기아에서 차량 출고 시 중도금(차량 금액)을 반드시 입금해 주셔야 합니다.');
+    L.push('입금 계좌: 기업은행 070-4242-5432 · 예금주: 아리온모터스 최종하');
     return L.join('\n');
   }
 
