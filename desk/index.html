@@ -822,6 +822,14 @@ a.btn{text-decoration:none}
               <button type="button" class="qchip" data-dep="5000000">500만</button>
             </div>
           </div>
+          <div class="field">
+            <span>중도금 <small>(차량 출고 시 · 기아 출고 차량가 자동)</small></span>
+            <div class="money-input"><input type="text" id="fInterim" inputmode="numeric" aria-label="중도금"><span>원</span></div>
+            <div class="quick-chips" id="interimChips">
+              <button type="button" class="qchip" data-interim="vehicle">차량가</button>
+              <button type="button" class="qchip" data-interim="0">0원</button>
+            </div>
+          </div>
           <label class="field">
             <span>할인 · 서비스 조정 금액 <small>(합계에서 차감)</small></span>
             <div class="money-input"><input type="text" id="fDiscount" inputmode="numeric" placeholder="0" aria-label="할인 조정 금액"><span>원</span></div>
@@ -994,7 +1002,8 @@ a.btn{text-decoration:none}
   var OPTIONS = [
     { id:'roof_ka', cat:'루프·천장', name:'하이루프 (KA 4.5)', spec:'스웨이드/블랙 · 천정 LED · 무드등 · 간접등 · 32인치 삼성 스마트모니터 TV', price:15400000, vehicles:['carnival'] },
     { id:'roof_sienna', cat:'루프·천장', name:'시에나 전용 하이루프', spec:'34인치 와이드 커브드 모니터 · 안드로이드 셋탑박스 · 천정 LED·무드등', price:16000000, vehicles:['sienna'] },
-    { id:'roof_lowhigh', cat:'루프·천장', name:'로우하이 천장 (9cm 업)', spec:'순정 대비 9cm 업 · 중앙등 · 양쪽 사이드 앰비언트 등 · 지하주차장 진입 가능한 실용 9cm 천장 업', price:3500000 },
+    { id:'roof_sienna_lowhigh', cat:'루프·천장', name:'시에나 로우하이 천장 (은하수 포함)', spec:'순정 루프 기반 로우하이 천장 개조 · 은하수 무드등 포함 (시에나 로우리무진 옵션)', price:7900000, trims:['sienna_low','sienna_low_20'] },
+    { id:'roof_lowhigh', cat:'루프·천장', name:'로우하이 천장 (9cm 업)', spec:'순정 대비 9cm 업 · 중앙등 · 양쪽 사이드 앰비언트 등 · 지하주차장 진입 가능한 실용 9cm 천장 업', price:3500000, vehicles:['carnival'] },
     { id:'ceiling_tv', cat:'루프·천장', name:'천장형 TV', spec:'천장형 TV (추가 165만 원, 부가세 포함) · 로우하이 천장에 장착하는 천장형 TV', price:1650000, trims:['carnival_low','sienna_low'] },
     { id:'starlight', cat:'루프·천장', name:'스타라이트 (은하수 조명)', spec:'천장 전체 광섬유 스타라이트 무드 조명', price:2200000 },
 
@@ -1022,7 +1031,7 @@ a.btn{text-decoration:none}
 
     { id:'sidestep_elec', cat:'외장·바디킷', name:'전동 사이드스텝 (GSC 뱅가드)', spec:'도어 연동 자동 전개 + 바닥 LED 웰컴등', price:1430000 },
     { id:'sidestep_fix', cat:'외장·바디킷', name:'고정형 사이드스텝', spec:'승하차 보조 고정형 발판', price:770000 },
-    { id:'bodykit', cat:'외장·바디킷', name:'풀 바디킷 (GSC)', spec:'프런트 + 리어 바디킷 · 듀얼 머플러팁 (시에나 전용 JND·아리온 바디킷은 별도 단가)', price:990000 },
+    { id:'bodykit', cat:'외장·바디킷', name:'풀 바디킷 (GSC)', spec:'프런트 + 리어 바디킷 · 듀얼 머플러팁 (시에나 전용 아리온 바디킷은 별도 단가)', price:990000 },
     { id:'grill', cat:'외장·바디킷', name:'패션·세로 그릴 (KC 상하포함)', spec:'전면 상단·하단 크롬/블랙 세로 그릴', price:660000 },
 
     { id:'battery', cat:'전기·구조변경', name:'인산철 벽면 배터리 230A', spec:'주행 충전기 + 인버터 포함 차박용 대용량 전기 시스템', price:2950000 },
@@ -1089,7 +1098,17 @@ a.btn{text-decoration:none}
         '1열 리무진 시트 + 2열 풀전동 의전시트',
         '대리석 바닥 (탄성 바닥 업그레이드 시 +44만 원) + 도어 웰컴스텝',
         '바닥 방음 + 1열 3D 엠보싱 바닥',
-        'JND 바디킷 · 풀 트리밍 · 냉장고 · 카본핸들 추가 선택 가능'
+        '아리온 바디킷 · 풀 트리밍 · 냉장고 · 카본핸들 추가 선택 가능'
+      ]
+    },
+    {
+      id:'sienna_low_20', vehicle:'sienna', name:'시에나 로우리무진 2.0', priceMain:'990', price:9900000,
+      badge:'실내 2.0 패키지',
+      tag:'순정 루프 유지 · 리무진 2.0 실내 패키지',
+      features:[
+        '리무진 2.0 실내 패키지 구성',
+        '1열 리무진 시트 · 2열 의전 시트 구성',
+        '대리석 바닥 · 바닥 방음 · 아리온 바디킷 추가 선택 가능'
       ]
     },
     {
@@ -1165,7 +1184,8 @@ a.btn{text-decoration:none}
   /* ======================================================================
      저장소 / 상태
      ====================================================================== */
-  var PREFIX = 'aqd.v1.';
+  var PREFIX = 'aqd.v2.';
+  var LEGACY_PREFIXES = ['aqd.v1.'];
   function lsGet(k, def){
     try{ var raw = localStorage.getItem(PREFIX + k); if(raw === null) return def; return JSON.parse(raw); }catch(e){ return def; }
   }
@@ -1173,19 +1193,30 @@ a.btn{text-decoration:none}
   function ssGet(k, def){ try{ var v = sessionStorage.getItem(k); return v === null ? def : v; }catch(e){ return def; } }
   function ssSet(k, v){ try{ sessionStorage.setItem(k, v); }catch(e){} }
 
+  /* v1 시절(처음부터 기본 선택·66,360,000원이 찍히던 버전)의 저장값은 버린다 — 예전 방문자도 0원·미선택에서 시작 */
+  try{
+    for(var lp = 0; lp < LEGACY_PREFIXES.length; lp++){
+      for(var lgi = localStorage.length - 1; lgi >= 0; lgi--){
+        var lgk = localStorage.key(lgi);
+        if(lgk && lgk.indexOf(LEGACY_PREFIXES[lp]) === 0) localStorage.removeItem(lgk);
+      }
+    }
+  }catch(e){}
+
   var SOURCES = ['carnival_new','sienna_new','carnival_owned','sienna_owned'];
   /* 기아 신차(카니발 9인승) 출고 탁송비 — 카니발 9인승 신차 선택 시에만 합산 */
   var KIA_DELIVERY_FEE = 250000;
 
+  /* 아무것도 고르지 않은 기본 상태 — 첫 방문과 ‘처음부터 다시’ 모두 0원·미선택에서 시작한다. */
   var state = {
-    source: lsGet('source', 'carnival_new'),
-    engine: lsGet('engine', 'gas'),
-    kiaTrim: lsGet('kiaTrim', 'noble'),
-    color: lsGet('color', 'aurora'),
+    source: lsGet('source', null),
+    engine: lsGet('engine', null),
+    kiaTrim: lsGet('kiaTrim', null),
+    color: lsGet('color', null),
     kiaOpts: {},
-    siennaTrim: lsGet('siennaTrim', 'sienna_2wd'),
-    siennaExt: lsGet('siennaExt', 'white'),
-    siennaInt: lsGet('siennaInt', 'black'),
+    siennaTrim: lsGet('siennaTrim', null),
+    siennaExt: lsGet('siennaExt', null),
+    siennaInt: lsGet('siennaInt', null),
     pkg: lsGet('pkg', null),
     promo: !!lsGet('promo', false),
     opts: {},
@@ -1196,11 +1227,19 @@ a.btn{text-decoration:none}
     vehreg: lsGet('vehreg', ''),
     rrn: lsGet('rrn', ''),
     ownedMemo: lsGet('ownedMemo', ''),
-    deposit: Number(lsGet('deposit', 1000000)) || 0,
+    deposit: Number(lsGet('deposit', 0)) || 0,
+    interim: Number(lsGet('interim', 0)) || 0,
+    interimManual: !!lsGet('interimManual', false),
     discount: Number(lsGet('discount', 0)) || 0,
     memo: lsGet('memo', '')
   };
-  if(SOURCES.indexOf(state.source) === -1) state.source = 'carnival_new';
+  if(SOURCES.indexOf(state.source) === -1) state.source = null;
+  if(!getKiaTrim(state.kiaTrim)) state.kiaTrim = null;
+  if(!getKiaEngine(state.engine)) state.engine = null;
+  if(!KIA.colors[state.color]) state.color = null;
+  if(!SIENNA.trims.some(function(t){ return t.id === state.siennaTrim; })) state.siennaTrim = null;
+  if(!SIENNA.ext.some(function(c){ return c.id === state.siennaExt; })) state.siennaExt = null;
+  if(!SIENNA.int.some(function(c){ return c.id === state.siennaInt; })) state.siennaInt = null;
   /* 이 편집기에 불러온 기록(보관/계약) — 새 기록을 또 만들지 않고 그 기록을 이어서 저장한다 */
   state.recordId = null;
   state.recordStatus = null;
@@ -1586,9 +1625,9 @@ a.btn{text-decoration:none}
   function getKiaTrim(id){ for(var i=0;i<KIA.trims.length;i++){ if(KIA.trims[i].id === id) return KIA.trims[i]; } return null; }
   function getKiaEngine(id){ for(var i=0;i<KIA.engines.length;i++){ if(KIA.engines[i].id === id) return KIA.engines[i]; } return null; }
   function getKiaOpt(id){ for(var i=0;i<KIA.opts.length;i++){ if(KIA.opts[i].id === id) return KIA.opts[i]; } return null; }
-  function getSiennaTrim(id){ for(var i=0;i<SIENNA.trims.length;i++){ if(SIENNA.trims[i].id === id) return SIENNA.trims[i]; } return SIENNA.trims[0]; }
-  function getSiennaExt(id){ for(var i=0;i<SIENNA.ext.length;i++){ if(SIENNA.ext[i].id === id) return SIENNA.ext[i]; } return SIENNA.ext[0]; }
-  function getSiennaInt(id){ for(var i=0;i<SIENNA.int.length;i++){ if(SIENNA.int[i].id === id) return SIENNA.int[i]; } return SIENNA.int[0]; }
+  function getSiennaTrim(id){ for(var i=0;i<SIENNA.trims.length;i++){ if(SIENNA.trims[i].id === id) return SIENNA.trims[i]; } return null; }
+  function getSiennaExt(id){ for(var i=0;i<SIENNA.ext.length;i++){ if(SIENNA.ext[i].id === id) return SIENNA.ext[i]; } return null; }
+  function getSiennaInt(id){ for(var i=0;i<SIENNA.int.length;i++){ if(SIENNA.int[i].id === id) return SIENNA.int[i]; } return null; }
 
   function family(){
     return (state.source === 'sienna_new' || state.source === 'sienna_owned') ? 'sienna' : 'carnival';
@@ -1599,24 +1638,25 @@ a.btn{text-decoration:none}
     var f = family();
     return TRIMS.filter(function(t){ return t.vehicle === f; });
   }
+  /* 패키지는 자동으로 고르지 않는다 — 고르지 않았으면 null(미선택)로 둔다 */
   function ensurePackage(){
     var list = packagesForFamily();
     var ok = false;
     for(var i=0;i<list.length;i++){ if(list[i].id === state.pkg) ok = true; }
-    if(!ok){
-      state.pkg = (family() === 'sienna') ? 'sienna_high' : 'carnival_majesty';
-      lsSet('pkg', state.pkg);
-    }
+    if(!ok && state.pkg){ state.pkg = null; lsSet('pkg', null); }
   }
-  function currentPkg(){ return getTrim(state.pkg) || packagesForFamily()[0]; }
+  function currentPkg(){ return getTrim(state.pkg); }
 
   function promoApplies(){
     return !!(state.promo && state.source === 'carnival_new' && currentPkg() && currentPkg().promoPrice);
   }
-  /* 추가 옵션은 패키지와 관계없이 모두 직접 선택(기본 포함 없음). 차종 전용 옵션만 다른 차종에서 숨김 */
+  /* 추가 옵션은 패키지와 관계없이 모두 직접 선택(기본 포함 없음). 차종 전용 옵션만 다른 차종에서 숨김.
+     패키지를 아직 고르지 않았으면 특정 패키지 전용 옵션은 숨기고 공통 옵션만 미선택으로 보여 준다. */
   function optStatus(o){
     if(o.vehicles && o.vehicles.indexOf(family()) === -1) return 'hidden';
-    if(o.trims && o.trims.indexOf(currentPkg().id) === -1) return 'hidden';
+    var t = currentPkg();
+    if(!t) return o.trims ? 'hidden' : 'ok';
+    if(o.trims && o.trims.indexOf(t.id) === -1) return 'hidden';
     return 'ok';
   }
   function selectedOptions(){
@@ -1682,75 +1722,111 @@ a.btn{text-decoration:none}
     return KIA.opts.filter(function(o){ return state.kiaOpts[o.id] && kiaOptStatus(o) === 'ok'; });
   }
   function kiaVehicleCalc(){
+    var tr = getKiaTrim(state.kiaTrim);
+    var en = getKiaEngine(state.engine);
+    var col = state.color ? (KIA.colors[state.color] || null) : null;
     if(state.source !== 'carnival_new'){
-      return { applies:false, total:0, optTotal:0, opts:[], trim:getKiaTrim(state.kiaTrim) || KIA.trims[0], engine:getKiaEngine(state.engine) || KIA.engines[0], color:KIA.colors[state.color] || KIA.colors.aurora };
+      return { applies:false, chosen:false, total:0, optTotal:0, opts:[], trim:tr, engine:en, color:col };
     }
-    var t = getKiaTrim(state.kiaTrim) || KIA.trims[0];
-    var e = getKiaEngine(state.engine) || KIA.engines[0];
-    if(t.colors.indexOf(state.color) === -1){ state.color = t.colors[0]; lsSet('color', state.color); }
-    var c = KIA.colors[state.color];
+    if(!tr) return { applies:true, chosen:false, total:0, optTotal:0, opts:[], trim:null, engine:en, color:col };
+    if(col && tr.colors.indexOf(state.color) === -1) col = null;
     var opts = selectedKiaOpts();
     var optTotal = opts.reduce(function(s,o){ return s + kiaOptPrice(o); }, 0);
-    return { applies:true, trim:t, engine:e, color:c, opts:opts, optTotal:optTotal, total:t.price + e.price + c.price + optTotal };
+    return { applies:true, chosen:true, trim:tr, engine:en, color:col, opts:opts, optTotal:optTotal,
+      total:tr.price + (en ? en.price : 0) + (col ? col.price : 0) + optTotal };
   }
 
   function compute(){
     var t = currentPkg();
     var promo = promoApplies();
-    var base = promo ? t.promoPrice : t.price;
+    var base = t ? (promo ? t.promoPrice : t.price) : 0;
     var opts = selectedOptions();
     var freeOpts = opts.filter(function(o){ return !!state.freeOpts[o.id]; });
     var optTotal = opts.reduce(function(s,o){ return s + (state.freeOpts[o.id] ? 0 : o.price); }, 0);
 
     var vehicleTotal = 0;
-    if(state.source === 'carnival_new') vehicleTotal = kiaVehicleCalc().total;
-    else if(state.source === 'sienna_new') vehicleTotal = getSiennaTrim(state.siennaTrim).price;
-    var delivery = (state.source === 'carnival_new') ? KIA_DELIVERY_FEE : 0;
+    var delivery = 0;
+    if(state.source === 'carnival_new'){
+      var kv = kiaVehicleCalc();
+      vehicleTotal = kv.total;
+      /* 기아 출고 탁송비는 카니발 9인승 신차에서 트림까지 실제로 고른 경우에만 */
+      if(kv.chosen) delivery = KIA_DELIVERY_FEE;
+    } else if(state.source === 'sienna_new'){
+      var st = getSiennaTrim(state.siennaTrim);
+      vehicleTotal = st ? st.price : 0;
+    }
 
     var subtotal = vehicleTotal + delivery + base + optTotal;
     var discount = Math.max(0, Math.min(Number(state.discount) || 0, subtotal));
     var total = Math.max(0, subtotal - discount);
     var deposit = Math.max(0, Number(state.deposit) || 0);
-    var balance = total - deposit;
+    var interim = Math.max(0, Number(state.interim) || 0);
+    var balance = total - deposit - interim;
 
     return { t:t, promo:promo, base:base, opts:opts, freeOpts:freeOpts, optTotal:optTotal, vehicleTotal:vehicleTotal, delivery:delivery,
-      subtotal:subtotal, discount:discount, total:total, deposit:deposit, balance:balance, includedNames:[] };
+      subtotal:subtotal, discount:discount, total:total, deposit:deposit, interim:interim, balance:balance, includedNames:[] };
   }
 
   function vehicleInfo(){
+    if(!state.source){
+      return {
+        source:'', family:'', short:'원차량 미선택',
+        label:'원차량 미선택',
+        lines:[], engine:'', engine_id:'', trim:'', trim_id:'', color:'', color_id:'', interior:'', interior_id:'',
+        kiaOptions:[], amount:0, hasVehiclePrice:false, chosen:false
+      };
+    }
     if(state.source === 'carnival_new'){
       var kv = kiaVehicleCalc();
+      if(!kv.chosen){
+        return {
+          source:'carnival_new', family:'carnival', short:'기아 카니발 9인승 신차',
+          label:'기아 카니발 9인승 · 트림 미선택',
+          lines:[],
+          engine: kv.engine ? kv.engine.name : '', engine_id: kv.engine ? kv.engine.id : '',
+          trim:'', trim_id:'', color:'', color_id:'', interior:'', interior_id:'',
+          kiaOptions:[], amount:0, hasVehiclePrice: true, chosen:false
+        };
+      }
       var lines = [
         { k:'트림', v: kv.trim.name + ' (' + fmtWon(kv.trim.price) + ')' },
-        { k:'엔진', v: kv.engine.name + (kv.engine.price ? ' (+' + fmtWon(kv.engine.price) + ')' : '') },
-        { k:'외장색', v: kv.color.name + (kv.color.price ? ' (+' + fmtWon(kv.color.price) + ')' : '') }
+        { k:'엔진', v: kv.engine ? (kv.engine.name + (kv.engine.price ? ' (+' + fmtWon(kv.engine.price) + ')' : '')) : '미선택' },
+        { k:'외장색', v: kv.color ? (kv.color.name + (kv.color.price ? ' (+' + fmtWon(kv.color.price) + ')' : '')) : '미선택' }
       ];
       kv.opts.forEach(function(o){ lines.push({ k:'순정옵션', v: o.name + ' (+' + fmtWon(kiaOptPrice(o)) + ')' }); });
       return {
         source:'carnival_new', family:'carnival', short:'기아 카니발 9인승 신차',
-        label:'기아 카니발 9인승 · ' + kv.trim.name + ' · ' + kv.engine.name + ' · ' + kv.color.name,
+        label:'기아 카니발 9인승 · ' + kv.trim.name + (kv.engine ? ' · ' + kv.engine.name : '') + (kv.color ? ' · ' + kv.color.name : ''),
         lines:lines,
-        engine:kv.engine.name, engine_id:kv.engine.id, trim:kv.trim.name, trim_id:kv.trim.id,
-        color:kv.color.name, color_id:state.color, interior:'', interior_id:'',
+        engine:kv.engine ? kv.engine.name : '', engine_id:kv.engine ? kv.engine.id : '', trim:kv.trim.name, trim_id:kv.trim.id,
+        color:kv.color ? kv.color.name : '', color_id:state.color || '', interior:'', interior_id:'',
         kiaOptions: kv.opts.map(function(o){ return { id:o.id, name:o.name, price:kiaOptPrice(o) }; }),
-        amount: kv.total, hasVehiclePrice: true
+        amount: kv.total, hasVehiclePrice: true, chosen:true
       };
     }
     if(state.source === 'sienna_new'){
       var t = getSiennaTrim(state.siennaTrim), ex = getSiennaExt(state.siennaExt), it = getSiennaInt(state.siennaInt);
+      if(!t){
+        return {
+          source:'sienna_new', family:'sienna', short:'도요타 시에나 신차',
+          label:'도요타 시에나 HEV 2.5 하이브리드 7인승 · 트림 미선택',
+          lines:[], engine:'2.5 가솔린 하이브리드', engine_id:'', trim:'', trim_id:'', color:'', color_id:'', interior:'', interior_id:'',
+          kiaOptions:[], amount:0, hasVehiclePrice: true, chosen:false
+        };
+      }
       var lines2 = [
         { k:'트림', v: t.name + ' (' + fmtWon(t.price) + ')' },
         { k:'파워트레인', v: SIENNA.powertrain },
-        { k:'외장색', v: ex.name },
-        { k:'내장색', v: it.name + ' (' + it.code + ')' }
+        { k:'외장색', v: ex ? ex.name : '미선택' },
+        { k:'내장색', v: it ? (it.name + ' (' + it.code + ')') : '미선택' }
       ];
       return {
         source:'sienna_new', family:'sienna', short:'도요타 시에나 신차',
-        label:'도요타 시에나 HEV 2.5 하이브리드 7인승 · ' + t.name + ' · ' + ex.name + ' · 내장 ' + it.name,
+        label:'도요타 시에나 HEV 2.5 하이브리드 7인승 · ' + t.name + (ex ? ' · ' + ex.name : '') + (it ? ' · 내장 ' + it.name : ''),
         lines:lines2,
         engine:'2.5 가솔린 하이브리드', engine_id:'', trim:t.name, trim_id:t.id,
-        color:ex.name, color_id:ex.id, interior:it.name, interior_id:it.id,
-        kiaOptions:[], amount:t.price, hasVehiclePrice: true
+        color:ex ? ex.name : '', color_id:ex ? ex.id : '', interior:it ? it.name : '', interior_id:it ? it.id : '',
+        kiaOptions:[], amount:t.price, hasVehiclePrice: true, chosen:true
       };
     }
     if(state.source === 'carnival_owned'){
@@ -1760,7 +1836,7 @@ a.btn{text-decoration:none}
         source:'carnival_owned', family:'carnival', short:'카니발 9인승 보유 차량 (차량가 0원)',
         label:'카니발 9인승 보유 차량 (차량가 0원)' + (memo1 ? ' · ' + memo1 : ''),
         lines:l1, engine:'', engine_id:'', trim:'', trim_id:'', color:'', color_id:'', interior:'', interior_id:'',
-        kiaOptions:[], amount:0, hasVehiclePrice: false
+        kiaOptions:[], amount:0, hasVehiclePrice: false, chosen:true
       };
     }
     var memo2 = state.ownedMemo.trim();
@@ -1769,7 +1845,7 @@ a.btn{text-decoration:none}
       source:'sienna_owned', family:'sienna', short:'시에나 보유 차량 (차량가 0원)',
       label:'시에나 보유 차량 (차량가 0원)' + (memo2 ? ' · ' + memo2 : ''),
       lines:l2, engine:'', engine_id:'', trim:'', trim_id:'', color:'', color_id:'', interior:'', interior_id:'',
-      kiaOptions:[], amount:0, hasVehiclePrice: false
+      kiaOptions:[], amount:0, hasVehiclePrice: false, chosen:true
     };
   }
 
@@ -1802,13 +1878,18 @@ a.btn{text-decoration:none}
     }
   }
   function fixKiaColor(){
-    var t = getKiaTrim(state.kiaTrim) || KIA.trims[0];
-    if(t.colors.indexOf(state.color) === -1){ state.color = t.colors[0]; lsSet('color', state.color); }
+    var t = getKiaTrim(state.kiaTrim);
+    if(!t) return;
+    if(!getKiaEngine(state.engine)){ state.engine = 'gas'; lsSet('engine', state.engine); }
+    if(!state.color || t.colors.indexOf(state.color) === -1){
+      state.color = (t.colors.indexOf('aurora') !== -1) ? 'aurora' : t.colors[0];
+      lsSet('color', state.color);
+    }
   }
   function fixSiennaState(){
-    if(!getSiennaTrim(state.siennaTrim) || SIENNA.trims.every(function(t){ return t.id !== state.siennaTrim; })) state.siennaTrim = 'sienna_2wd';
-    if(!SIENNA.ext.some(function(c){ return c.id === state.siennaExt; })) state.siennaExt = 'white';
-    if(!SIENNA.int.some(function(c){ return c.id === state.siennaInt; })) state.siennaInt = 'black';
+    if(SIENNA.trims.every(function(t){ return t.id !== state.siennaTrim; })) state.siennaTrim = null;
+    if(!SIENNA.ext.some(function(c){ return c.id === state.siennaExt; })) state.siennaExt = null;
+    if(!SIENNA.int.some(function(c){ return c.id === state.siennaInt; })) state.siennaInt = null;
   }
 
   /* ======================================================================
@@ -1836,17 +1917,29 @@ a.btn{text-decoration:none}
         '<span class="t-tag">' + esc(t.tag) + '</span></span></label>';
     }).join('');
 
-    var tr = getKiaTrim(state.kiaTrim) || KIA.trims[0];
-    if(tr.colors.indexOf(state.color) === -1){ state.color = tr.colors[0]; lsSet('color', state.color); }
-    $('colorGrid').innerHTML = tr.colors.map(function(cid){
-      var c = KIA.colors[cid];
-      var checked = state.color === cid ? ' checked' : '';
-      return '<label class="swatch"><input type="radio" name="kiacolor" value="' + cid + '"' + checked + '>' +
-        '<span class="swatch-body"><span class="swatch-chip" style="background:' + c.hex + '"></span>' +
-        '<span class="swatch-txt"><span class="swatch-name">' + esc(c.name) + '</span>' +
-        '<span class="swatch-meta">' + esc(c.code) + (c.price ? ' · +' + fmtMan(c.price) : ' · 기본') + '</span></span></span></label>';
-    }).join('');
-    $('colorNote').textContent = tr.id === 'xline' ? 'X-Line 전용 3색 (세라믹 실버는 X-Line 전용)' : (tr.id === 'blackedition' ? '블랙 에디션 3색 (아이보리 실버 제외)' : '4색 · 세라믹 실버는 X-Line 전용');
+    var tr = getKiaTrim(state.kiaTrim);
+    if(tr){
+      if(tr.colors.indexOf(state.color) === -1){ state.color = tr.colors[0]; lsSet('color', state.color); }
+      $('colorGrid').innerHTML = tr.colors.map(function(cid){
+        var c = KIA.colors[cid];
+        var checked = state.color === cid ? ' checked' : '';
+        return '<label class="swatch"><input type="radio" name="kiacolor" value="' + cid + '"' + checked + '>' +
+          '<span class="swatch-body"><span class="swatch-chip" style="background:' + c.hex + '"></span>' +
+          '<span class="swatch-txt"><span class="swatch-name">' + esc(c.name) + '</span>' +
+          '<span class="swatch-meta">' + esc(c.code) + (c.price ? ' · +' + fmtMan(c.price) : ' · 기본') + '</span></span></span></label>';
+      }).join('');
+      $('colorNote').textContent = tr.id === 'xline' ? 'X-Line 전용 3색 (세라믹 실버는 X-Line 전용)' : (tr.id === 'blackedition' ? '블랙 에디션 3색 (아이보리 실버 제외)' : '4색 · 세라믹 실버는 X-Line 전용');
+    } else {
+      $('colorGrid').innerHTML = '<p class="foot-note" style="grid-column:1/-1">트림을 먼저 선택하면 선택 가능한 외장 색상이 표시됩니다 · 미선택</p>';
+      $('colorNote').textContent = '트림 미선택';
+    }
+
+    if(!tr){
+      $('kiaOptGrid').innerHTML = '<p class="foot-note" style="grid-column:1/-1">트림을 선택하면 기아 순정 선택품목이 여기에 표시됩니다.</p>';
+      $('kiaOptNote').textContent = '트림을 먼저 선택해 주세요 · 미선택';
+      $('kiaOptFoot').innerHTML = '';
+      return;
+    }
 
     var list = KIA.opts.filter(function(o){ return kiaOptStatus(o) !== 'hidden'; });
     var main = list.filter(function(o){ return !o.accessory; });
@@ -1959,7 +2052,7 @@ a.btn{text-decoration:none}
         '</span></label>';
     }).join('');
 
-    var showPromoBox = (state.source === 'carnival_new' && currentPkg().id === 'carnival_low' && !!currentPkg().promoPrice);
+    var showPromoBox = (state.source === 'carnival_new' && currentPkg() && currentPkg().id === 'carnival_low' && !!currentPkg().promoPrice);
     $('promoBox').hidden = !showPromoBox;
     if(showPromoBox){
       $('promoChk').checked = promo;
@@ -2023,13 +2116,22 @@ a.btn{text-decoration:none}
     var vi = vehicleInfo();
     var t = c.t;
 
-    $('sumVehicle').textContent = vi.label + ' / ' + t.name;
+    $('sumVehicle').textContent = (!state.source ? '원차량 미선택' : vi.label) + ' / ' + (t ? t.name : '특장 패키지 미선택');
 
     var rows = '';
-    rows += '<div><dt>원차량' + (vi.hasVehiclePrice ? ' (' + esc(vi.short.replace(/ 신차$/, '')) + ')' : '') + '</dt><dd>' +
-      (vi.hasVehiclePrice ? fmtMan(c.vehicleTotal) : '차량가 미포함 0원') + '</dd></div>';
+    if(!state.source){
+      rows += '<div><dt>원차량</dt><dd>미선택</dd></div>';
+    } else if(vi.hasVehiclePrice){
+      rows += '<div><dt>원차량 (' + esc(vi.short.replace(/ 신차$/, '')) + ')</dt><dd>' + (vi.chosen ? fmtMan(c.vehicleTotal) : '미선택') + '</dd></div>';
+    } else {
+      rows += '<div><dt>원차량</dt><dd>차량가 미포함 0원</dd></div>';
+    }
     if(c.delivery > 0) rows += '<div class="is-delivery"><dt>기아 출고 탁송비</dt><dd>+' + fmtWon(c.delivery) + '</dd></div>';
-    rows += '<div><dt>아리온 패키지' + (c.promo ? ' <s>' + fmtMan(t.price) + '</s>' : '') + '</dt><dd>' + fmtMan(c.base) + '</dd></div>';
+    if(t){
+      rows += '<div><dt>아리온 패키지' + (c.promo ? ' <s>' + fmtMan(t.price) + '</s>' : '') + '</dt><dd>' + fmtMan(c.base) + '</dd></div>';
+    } else {
+      rows += '<div><dt>아리온 패키지</dt><dd>미선택</dd></div>';
+    }
     rows += '<div><dt>추가 옵션 <span style="color:var(--quiet);font-size:12px">' + c.opts.length + '개' + (c.freeOpts.length ? ' · 서비스 ' + c.freeOpts.length + '개 0원' : '') + '</span></dt><dd>' + (c.optTotal ? '+' + fmtMan(c.optTotal) : '0원') + '</dd></div>';
     if(c.discount > 0) rows += '<div class="is-minus"><dt>할인 · 서비스 조정</dt><dd>−' + fmtMan(c.discount) + '</dd></div>';
     $('sumRows').innerHTML = rows;
@@ -2051,6 +2153,7 @@ a.btn{text-decoration:none}
 
     var sub = '';
     sub += '<div><dt>계약금</dt><dd>' + fmtWon(c.deposit) + '</dd></div>';
+    sub += '<div><dt>중도금 <span style="color:var(--quiet);font-size:12px">차량 출고 시</span></dt><dd>' + fmtWon(c.interim) + '</dd></div>';
     sub += '<div><dt>' + (c.balance < 0 ? '잔금 (초과 입금)' : '잔금') + '</dt><dd style="font-size:16px;font-weight:800">' + fmtWon(c.balance) + '</dd></div>';
     $('sumSub').innerHTML = sub;
   }
@@ -2075,8 +2178,10 @@ a.btn{text-decoration:none}
     $('fMemo').value = state.memo || '';
     $('ownedMemo').value = state.ownedMemo || '';
     $('fDeposit').value = state.deposit ? fmtMoneyInput(state.deposit) : '';
+    $('fInterim').value = state.interim ? fmtMoneyInput(state.interim) : '';
     $('fDiscount').value = state.discount ? fmtMoneyInput(state.discount) : '';
     syncDepositChips();
+    syncInterimChips();
     setRegDocUI();
   }
 
@@ -2133,6 +2238,27 @@ a.btn{text-decoration:none}
       b.setAttribute('aria-pressed', Number(b.getAttribute('data-dep')) === Number(state.deposit) ? 'true' : 'false');
     });
   }
+  function syncInterimChips(){
+    var chips = document.querySelectorAll('#interimChips .qchip');
+    var v = compute().vehicleTotal || 0;
+    Array.prototype.forEach.call(chips, function(b){
+      var k = b.getAttribute('data-interim');
+      var on = (k === '0') ? (Number(state.interim) === 0) : (Number(state.interim) === v);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  /* ── 중도금(차량 출고 시) — 차량가 자동 채움 ── */
+  function setInterimValue(v){
+    state.interim = Math.max(0, Math.round(Number(v) || 0));
+    lsSet('interim', state.interim);
+    $('fInterim').value = state.interim ? fmtMoneyInput(state.interim) : '';
+    syncInterimChips();
+  }
+  /* 차종을 바꾸지 않은 동안, 직접 수정하지 않았으면 중도금이 차량가를 따라가게 한다 */
+  function syncInterimAuto(){
+    if(state.interimManual) return;
+    setInterimValue(compute().vehicleTotal || 0);
+  }
 
   /* ======================================================================
      저장 페이로드 / 계약 문서(인쇄용)
@@ -2164,10 +2290,10 @@ a.btn{text-decoration:none}
         owned_memo: (state.ownedMemo || '').trim(),
         amount: vi.amount
       },
-      package: {
+      package: pkg ? {
         id: pkg.id, name: pkg.name, price: c.base, standard_price: pkg.price,
         promo: c.promo, included: c.includedNames
-      },
+      } : { id: '', name: '', price: 0, standard_price: 0, promo: false, included: [] },
       options: c.opts.map(function(o){
         var free = !!(state.opts[o.id] && state.freeOpts[o.id]);
         return { id:o.id, cat:o.cat, name:o.name, spec:o.spec, price: free ? 0 : o.price, service: free, list_price: o.price };
@@ -2176,7 +2302,7 @@ a.btn{text-decoration:none}
       totals: {
         vehicle: c.vehicleTotal, delivery: c.delivery, package: c.base, options: c.optTotal,
         subtotal: c.subtotal, discount: c.discount, total: c.total,
-        deposit: c.deposit, balance: c.balance
+        deposit: c.deposit, interim: c.interim, balance: c.balance
       },
       workorder: { memo: (state.memo || '').trim() }
     };
@@ -2201,9 +2327,9 @@ a.btn{text-decoration:none}
       vehicleAmount: c.vehicleTotal,
       vehiclePriced: vi.hasVehiclePrice,
       delivery: c.delivery,
-      packageName: pkg.name,
+      packageName: pkg ? pkg.name : '미선택',
       packagePrice: c.base,
-      packageStandard: c.promo ? pkg.price : 0,
+      packageStandard: (c.promo && pkg) ? pkg.price : 0,
       promo: c.promo,
       includedNames: c.includedNames,
       options: c.opts.map(function(o){
@@ -2211,7 +2337,7 @@ a.btn{text-decoration:none}
         return { name:o.name, spec:o.spec, price: free ? 0 : o.price, service: free, list_price: o.price };
       }),
       subtotal: c.subtotal, discount: c.discount, total: c.total,
-      deposit: c.deposit, balance: c.balance,
+      deposit: c.deposit, interim: c.interim, balance: c.balance,
       confirmed: false, confirmedAt: '', contractId: ''
     };
   }
@@ -2247,7 +2373,7 @@ a.btn{text-decoration:none}
         return { id:o.id || '', cat:o.cat || '', name:o.name || '', spec:o.spec || '', price: svc ? 0 : p, service: svc, list_price: lp };
       }),
       subtotal: rec.totals.subtotal, discount: rec.totals.discount, total: rec.totals.total,
-      deposit: rec.totals.deposit, balance: rec.totals.balance,
+      deposit: rec.totals.deposit, interim: rec.totals.interim || 0, balance: rec.totals.balance,
       confirmed: !isHold(rec), hold: isHold(rec), confirmedAt: rec.confirmed_at || '', heldAt: rec.held_at || rec.created_at || '', contractId: rec.id || ''
     };
   }
@@ -2304,6 +2430,7 @@ a.btn{text-decoration:none}
     if(doc.discount > 0) totalHTML += '<div><span>할인 · 서비스 조정</span><b>−' + fmtWon(doc.discount) + '</b></div>';
     totalHTML += '<div class="ps-grand"><span>합계</span><b>' + fmtWon(doc.total) + '</b></div>';
     totalHTML += '<div><span>계약금</span><b>' + fmtWon(doc.deposit) + '</b></div>';
+    totalHTML += '<div><span>중도금 (차량 출고 시)</span><b>' + fmtWon(doc.interim || 0) + '</b></div>';
     totalHTML += '<div class="ps-bal"><span>잔금</span><b>' + fmtWon(doc.balance) + '</b></div>';
 
     var confHTML = '';
@@ -2418,6 +2545,7 @@ a.btn{text-decoration:none}
     var c = compute();
     var vi = vehicleInfo();
     if(!requireCustomer()) return;
+    if(!c.t){ toast('아리온 패키지를 먼저 선택해 주세요.'); return; }
     var fromHold = (state.recordStatus === 'hold' && state.recordId);
     var editing = (state.recordStatus === 'deposit_confirmed' && state.recordId);
 
@@ -2428,10 +2556,11 @@ a.btn{text-decoration:none}
 
     var rows = '';
     rows += '<div><dt>고객명</dt><dd>' + esc(state.customer.trim()) + (state.phone.trim() ? ' · ' + esc(state.phone.trim()) : '') + '</dd></div>';
-    rows += '<div><dt>차량</dt><dd>' + esc(vi.short) + ' · ' + esc(c.t.name) + '</dd></div>';
+    rows += '<div><dt>차량</dt><dd>' + esc(vi.short) + ' · ' + esc(c.t ? c.t.name : '미선택') + '</dd></div>';
     if(c.delivery > 0) rows += '<div><dt>기아 출고 탁송비</dt><dd>' + fmtWon(c.delivery) + '</dd></div>';
     if(c.freeOpts.length) rows += '<div><dt>서비스 옵션</dt><dd>' + c.freeOpts.length + '개 · 서비스 (0원)</dd></div>';
     rows += '<div><dt>계약금</dt><dd>' + fmtWon(c.deposit) + '</dd></div>';
+    rows += '<div><dt>중도금 (차량 출고 시)</dt><dd>' + fmtWon(c.interim) + '</dd></div>';
     rows += '<div><dt>잔금</dt><dd>' + fmtWon(c.balance) + '</dd></div>';
     rows += '<div class="cr-total"><dt>합계</dt><dd>' + fmtWon(c.total) + '</dd></div>';
     rows += '<div><dt>드라이브 저장 위치</dt><dd>' + esc(driveDirPreview('contract')) + '<br>' + esc(safeCustomerName(state.customer)) + '.pdf</dd></div>';
@@ -2475,15 +2604,19 @@ a.btn{text-decoration:none}
     var c = compute();
     var vi = vehicleInfo();
     if(!requireCustomer()) return;
+    if(!c.t){ toast('아리온 패키지를 먼저 선택해 주세요.'); return; }
     if(state.recordStatus === 'deposit_confirmed' && state.recordId){
       toast('이 기록은 이미 계약 완료입니다.');
       return;
     }
     var rows = '';
     rows += '<div><dt>고객명</dt><dd>' + esc(state.customer.trim()) + (state.phone.trim() ? ' · ' + esc(state.phone.trim()) : '') + '</dd></div>';
-    rows += '<div><dt>차량</dt><dd>' + esc(vi.short) + ' · ' + esc(c.t.name) + '</dd></div>';
+    rows += '<div><dt>차량</dt><dd>' + esc(vi.short) + ' · ' + esc(c.t ? c.t.name : '미선택') + '</dd></div>';
     if(c.freeOpts.length) rows += '<div><dt>서비스 옵션</dt><dd>' + c.freeOpts.length + '개 · 서비스 (0원)</dd></div>';
+    rows += '<div><dt>계약금</dt><dd>' + fmtWon(c.deposit) + '</dd></div>';
+    rows += '<div><dt>중도금 (차량 출고 시)</dt><dd>' + fmtWon(c.interim) + '</dd></div>';
     rows += '<div class="cr-total"><dt>견적 합계</dt><dd>' + fmtWon(c.total) + '</dd></div>';
+    rows += '<div><dt>잔금</dt><dd>' + fmtWon(c.balance) + '</dd></div>';
     rows += '<div><dt>보관 위치</dt><dd>' + esc(driveDirPreview('hold')) + '<br>' + esc(safeCustomerName(state.customer)) + '.pdf</dd></div>';
     $('holdList').innerHTML = rows;
     $('holdTitle').textContent = (state.recordStatus === 'hold' && state.recordId) ? '보관 기록 고쳐 저장' : '보관함에 저장';
@@ -2532,6 +2665,7 @@ a.btn{text-decoration:none}
     rows += '<div><dt>차량</dt><dd>' + esc(rec.package && rec.package.name ? rec.package.name : '') + ' · ' + esc(rec.category || '') + '</dd></div>';
     rows += '<div><dt>합계</dt><dd>' + fmtWon(t.total) + '</dd></div>';
     rows += '<div><dt>계약금</dt><dd>' + fmtWon(t.deposit) + '</dd></div>';
+    rows += '<div><dt>중도금 (차량 출고 시)</dt><dd>' + fmtWon(t.interim || 0) + '</dd></div>';
     rows += '<div><dt>잔금</dt><dd>' + fmtWon(t.balance) + '</dd></div>';
     rows += '<div><dt>보관 폴더</dt><dd>' + esc(driveDirOf(rec) || '—') + '</dd></div>';
     rows += '<div class="cr-total"><dt>옮길 계약 폴더</dt><dd>' + esc(dest) + '</dd></div>';
@@ -2573,9 +2707,9 @@ a.btn{text-decoration:none}
     $('resultBadge').textContent = hold ? '보관함에 저장됨' : '계약금 입금 완료';
     $('resultTitle').textContent = hold ? '보관함에 저장되었습니다' : (moved ? '계약 완료로 옮겼습니다' : '계약이 저장되었습니다');
     if(hold){
-      $('resultMeta').textContent = '보관번호 ' + rec.id + ' · ' + fmtDateTime(rec.held_at || rec.created_at) + ' · 견적 합계 ' + fmtWon(rec.totals.total);
+      $('resultMeta').textContent = '보관번호 ' + rec.id + ' · ' + fmtDateTime(rec.held_at || rec.created_at) + ' · 견적 합계 ' + fmtWon(rec.totals.total) + ' · 중도금 ' + fmtWon(rec.totals.interim || 0);
     } else {
-      $('resultMeta').textContent = '계약번호 ' + rec.id + ' · ' + fmtDateTime(rec.confirmed_at) + ' · 계약금 ' + fmtWon(rec.totals.deposit) + ' · 잔금 ' + fmtWon(rec.totals.balance);
+      $('resultMeta').textContent = '계약번호 ' + rec.id + ' · ' + fmtDateTime(rec.confirmed_at) + ' · 계약금 ' + fmtWon(rec.totals.deposit) + ' · 중도금 ' + fmtWon(rec.totals.interim || 0) + ' · 잔금 ' + fmtWon(rec.totals.balance);
     }
 
     // 드라이브 저장 위치 + 상태
@@ -2642,7 +2776,7 @@ a.btn{text-decoration:none}
       html += '<div class="wo-row"><span class="wo-k">서비스 0원</span><span class="wo-v">' + esc(svcOpts.map(function(o){ return o.name; }).join(' · ')) + ' <span style="font-weight:500;color:var(--quiet)">→ 금액 미포함</span></span></div>';
     }
     html += '<div class="wo-row"><span class="wo-k">작업 메모</span><span class="wo-v" style="white-space:pre-wrap;font-weight:500">' + esc(rec.memo || '—') + '</span></div>';
-    html += '<div class="wo-money"><span>합계 <b>' + fmtWon(rec.totals.total) + '</b></span>' + (rec.totals.delivery > 0 ? '<span>기아 출고 탁송비 <b>' + fmtWon(rec.totals.delivery) + '</b></span>' : '') + '<span>계약금 <b>' + fmtWon(rec.totals.deposit) + '</b></span><span>잔금 <b>' + fmtWon(rec.totals.balance) + '</b></span></div>';
+    html += '<div class="wo-money"><span>합계 <b>' + fmtWon(rec.totals.total) + '</b></span>' + (rec.totals.delivery > 0 ? '<span>기아 출고 탁송비 <b>' + fmtWon(rec.totals.delivery) + '</b></span>' : '') + '<span>계약금 <b>' + fmtWon(rec.totals.deposit) + '</b></span><span>중도금 <b>' + fmtWon(rec.totals.interim || 0) + '</b></span><span>잔금 <b>' + fmtWon(rec.totals.balance) + '</b></span></div>';
     $('woPreview').innerHTML = html;
     $('resultWoHead').textContent = hold ? '보관 견적 요약' : '작업지시서 미리보기';
     if(rec.reg_doc && rec.reg_doc.name){
@@ -2735,7 +2869,7 @@ a.btn{text-decoration:none}
         '</div>' +
         '<p class="cc-vehicle">' + esc(rec.vehicle.label) + ' · ' + esc(rec.package.name) + '</p>' +
         '<p class="cc-opts">' + optLine + '</p>' +
-        '<div class="cc-figures"><span>계약금 <b>' + fmtWon(rec.totals.deposit) + '</b></span><span>잔금 <b>' + fmtWon(rec.totals.balance) + '</b></span>' +
+        '<div class="cc-figures"><span>계약금 <b>' + fmtWon(rec.totals.deposit) + '</b></span><span>중도금 <b>' + fmtWon(rec.totals.interim || 0) + '</b></span><span>잔금 <b>' + fmtWon(rec.totals.balance) + '</b></span>' +
           (rec.vehreg ? '<span>차량번호 <b>' + esc(rec.vehreg) + '</b></span>' : '') +
           (rec.customer_rrn ? '<span>주민등록번호 <b>입력됨</b></span>' : '') +
           (rec.reg_doc ? '<span>자동차등록증 <b>첨부</b></span>' : '') + '</div>' +
@@ -2761,15 +2895,15 @@ a.btn{text-decoration:none}
     state.promo = !!(rec.package && rec.package.promo);
 
     if(src === 'carnival_new'){
-      state.engine = v.engine_id || 'gas';
-      state.kiaTrim = v.trim_id || 'noble';
-      state.color = v.color_id || 'aurora';
+      state.engine = v.engine_id || null;
+      state.kiaTrim = v.trim_id || null;
+      state.color = v.color_id || null;
       state.kiaOpts = {};
       (v.kia_options || []).forEach(function(o){ if(o && o.id){ state.kiaOpts[o.id] = true; lsSet('kiaopt.' + o.id, true); } });
     } else if(src === 'sienna_new'){
-      state.siennaTrim = v.trim_id || 'sienna_2wd';
-      state.siennaExt = v.color_id || 'white';
-      state.siennaInt = v.interior_id || 'black';
+      state.siennaTrim = v.trim_id || null;
+      state.siennaExt = v.color_id || null;
+      state.siennaInt = v.interior_id || null;
     }
     state.ownedMemo = v.owned_memo || '';
 
@@ -2785,6 +2919,8 @@ a.btn{text-decoration:none}
     state.rrn = rec.customer_rrn || '';
     state.memo = rec.memo || '';
     state.deposit = (rec.totals && rec.totals.deposit) || 0;
+    state.interim = (rec.totals && rec.totals.interim) || 0;
+    state.interimManual = !!(rec.totals && rec.totals.interim !== undefined && rec.totals.interim !== null);
     state.discount = (rec.totals && rec.totals.discount) || 0;
     if(rec.reg_doc && rec.reg_doc.name){
       state.regDoc = { name: rec.reg_doc.name, mime: rec.reg_doc.mime || 'image/jpeg', size: rec.reg_doc.size || 0, dataUrl: null, existing: true, recordId: rec.id || '' };
@@ -2793,7 +2929,7 @@ a.btn{text-decoration:none}
       state.regDoc = null;
     }
 
-    ['source','engine','kiaTrim','color','siennaTrim','siennaExt','siennaInt','pkg','promo','ownedMemo','customer','phone','email','vehreg','rrn','memo','deposit','discount'].forEach(function(k){ lsSet(k, state[k]); });
+    ['source','engine','kiaTrim','color','siennaTrim','siennaExt','siennaInt','pkg','promo','ownedMemo','customer','phone','email','vehreg','rrn','memo','deposit','interim','interimManual','discount'].forEach(function(k){ lsSet(k, state[k]); });
 
     fixKiaColor();
     fixSiennaState();
@@ -2836,19 +2972,23 @@ a.btn{text-decoration:none}
     var t = e.target;
     if(!t || t.name !== 'source') return;
     state.source = t.value;
+    /* 차종을 바꾸면 중도금 직접 수정 표시를 풀고 새 차종의 차량가로 다시 자동 채움 */
+    state.interimManual = false;
+    lsSet('interimManual', false);
     if(state.source !== 'carnival_new') state.promo = false;
     lsSet('source', state.source);
     lsSet('promo', state.promo);
     ensurePackage();
     pruneKiaOpts();
     pruneArionOpts();
+    syncInterimAuto();
     renderAll();
   });
 
   $('engineGrid').addEventListener('change', function(e){
     var t = e.target;
     if(!t || t.name !== 'kiaengine') return;
-    state.engine = t.value; lsSet('engine', state.engine); renderSummary();
+    state.engine = t.value; lsSet('engine', state.engine); syncInterimAuto(); renderSummary();
   });
 
   $('trimGrid').addEventListener('change', function(e){
@@ -2857,6 +2997,7 @@ a.btn{text-decoration:none}
     state.kiaTrim = t.value; lsSet('kiaTrim', state.kiaTrim);
     fixKiaColor();
     pruneKiaOpts();
+    syncInterimAuto();
     renderKiaPanel();
     renderSummary();
   });
@@ -2864,7 +3005,7 @@ a.btn{text-decoration:none}
   $('colorGrid').addEventListener('change', function(e){
     var t = e.target;
     if(!t || t.name !== 'kiacolor') return;
-    state.color = t.value; lsSet('color', state.color); renderSummary();
+    state.color = t.value; lsSet('color', state.color); syncInterimAuto(); renderSummary();
   });
 
   $('kiaOptGrid').addEventListener('change', function(e){
@@ -2884,6 +3025,7 @@ a.btn{text-decoration:none}
       delete state.kiaOpts[id]; lsSet('kiaopt.' + id, false);
     }
     pruneKiaOpts();
+    syncInterimAuto();
     renderKiaPanel();
     renderSummary();
   });
@@ -2891,7 +3033,7 @@ a.btn{text-decoration:none}
   $('siennaTrimGrid').addEventListener('change', function(e){
     var t = e.target;
     if(!t || t.name !== 'siennatrim') return;
-    state.siennaTrim = t.value; lsSet('siennaTrim', state.siennaTrim); renderSummary();
+    state.siennaTrim = t.value; lsSet('siennaTrim', state.siennaTrim); syncInterimAuto(); renderSummary();
   });
   $('siennaExtGrid').addEventListener('change', function(e){
     var t = e.target;
@@ -2915,7 +3057,8 @@ a.btn{text-decoration:none}
     var t = e.target;
     if(!t || t.name !== 'pkg') return;
     state.pkg = t.value; lsSet('pkg', state.pkg);
-    if(!(state.source === 'carnival_new' && currentPkg().promoPrice)){ state.promo = false; lsSet('promo', state.promo); }
+    var curPkg = currentPkg();
+    if(!(state.source === 'carnival_new' && curPkg && curPkg.promoPrice)){ state.promo = false; lsSet('promo', state.promo); }
     pruneArionOpts();
     renderPackages();
     renderOptions();
@@ -3028,6 +3171,36 @@ a.btn{text-decoration:none}
     renderSummary();
   });
 
+  /* 중도금 — 직접 입력하면 '직접 수정'으로 기억해 차종을 바꾸기 전까지 유지 */
+  $('fInterim').addEventListener('input', function(e){
+    var d = digitsOnly(e.target.value);
+    var n = d ? Math.min(Number(d), 999999999) : 0;
+    state.interim = n;
+    state.interimManual = true;
+    lsSet('interim', n);
+    lsSet('interimManual', true);
+    e.target.value = d ? Number(d).toLocaleString('ko-KR') : '';
+    syncInterimChips();
+    renderSummary();
+  });
+  $('interimChips').addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.qchip') : null;
+    if(!b) return;
+    var k = b.getAttribute('data-interim');
+    if(k === '0'){
+      /* 0원 — 직접 수정으로 보고 차종을 바꾸기 전까지 0원 유지 */
+      state.interimManual = true;
+      lsSet('interimManual', true);
+      setInterimValue(0);
+    } else {
+      /* 차량가 — 차량가로 채우고 이후 차량가 변경을 따라간다 */
+      state.interimManual = false;
+      lsSet('interimManual', false);
+      setInterimValue(compute().vehicleTotal || 0);
+    }
+    renderSummary();
+  });
+
   /* ======================================================================
      이벤트 — 요약/모달/목록
      ====================================================================== */
@@ -3050,13 +3223,13 @@ a.btn{text-decoration:none}
     var dead = [];
     try{ for(var i=0;i<localStorage.length;i++){ var k = localStorage.key(i); if(k && k.indexOf(PREFIX) === 0) dead.push(k); } }catch(e){}
     dead.forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
-    state.source = 'carnival_new'; state.engine = 'gas'; state.kiaTrim = 'noble'; state.color = 'aurora';
+    state.source = null; state.engine = null; state.kiaTrim = null; state.color = null;
     state.kiaOpts = {};
-    state.siennaTrim = 'sienna_2wd'; state.siennaExt = 'white'; state.siennaInt = 'black';
+    state.siennaTrim = null; state.siennaExt = null; state.siennaInt = null;
     state.pkg = null; state.promo = false;
     state.opts = {}; state.freeOpts = {};
     state.customer = ''; state.phone = ''; state.email = ''; state.vehreg = ''; state.rrn = ''; state.ownedMemo = '';
-    state.memo = ''; state.deposit = 1000000; state.discount = 0;
+    state.memo = ''; state.deposit = 0; state.interim = 0; state.interimManual = false; state.discount = 0;
     state.recordId = null; state.recordStatus = null; state.regDoc = null;
     if($('fRegDoc')) $('fRegDoc').value = '';
     ensurePackage();
@@ -3067,7 +3240,7 @@ a.btn{text-decoration:none}
   /* ── 고객 이메일로 견적서 발송 ── */
   function emailQuoteSubject(){
     var c = compute();
-    return '[아리온모터스] ' + (safeCustomerName(state.customer)) + '님 견적서 — ' + c.t.name;
+    return '[아리온모터스] ' + (safeCustomerName(state.customer)) + '님 견적서 — ' + (c.t ? c.t.name : '아리온 특장');
   }
   function emailPdfFileName(){
     var d = new Date();
