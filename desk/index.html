@@ -585,11 +585,35 @@ a.btn{text-decoration:none}
 }
 /* ── 백엔드 연결 안내 (GitHub Pages 정적 버전) ── */
 .backend-notice{padding:10px 16px; background:var(--warn-bg); color:var(--warn); border-bottom:1px solid var(--warn); font-size:13px; font-weight:700; line-height:1.5; text-align:center; word-break:keep-all}
+/* ── 접근 암호 입력 창 ── */
+.gate-overlay{position:fixed; inset:0; z-index:400; background:rgb(15 17 21 / .72); display:flex; align-items:center; justify-content:center; padding:20px}
+.gate-box{width:100%; max-width:400px; background:var(--card); color:var(--text); border-radius:var(--r-lg); padding:24px 20px 22px; box-shadow:var(--shadow); text-align:center}
+.gate-brand{font-size:12px; font-weight:800; letter-spacing:2px; color:var(--faint)}
+.gate-brand small{display:block; font-size:11px; letter-spacing:0; font-weight:600; color:var(--quiet); margin-top:2px}
+.gate-box h2{font-size:18px; margin:14px 0 8px}
+.gate-desc{font-size:13px; line-height:1.6; color:var(--quiet); margin:0 0 16px; word-break:keep-all}
+#gateForm{display:flex; flex-direction:column; gap:10px}
+#gateInput{width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--fill-2); background:var(--fill); color:var(--text); font-size:16px; font-weight:700; text-align:center; letter-spacing:1px}
+#gateInput:focus{outline:2px solid var(--key); outline-offset:2px}
+.gate-err{font-size:12.5px; font-weight:700; color:var(--danger); background:var(--danger-bg); border-radius:10px; padding:8px 10px; margin:0; word-break:keep-all}
 </style>
 </head>
 <body>
 
 <div class="backend-notice" id="backendNotice" role="alert" hidden></div>
+
+<div class="gate-overlay" id="accessGate" hidden>
+  <div class="gate-box" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="gate-brand">ARION MOTORS<small>상담 견적 데스크</small></div>
+    <h2 id="gateTitle">접근 암호를 입력해 주세요</h2>
+    <p class="gate-desc">고객 정보를 다루는 화면이라 접근 암호가 필요합니다. 처음 한 번만 입력하면 이 브라우저에 저장됩니다.</p>
+    <form id="gateForm" autocomplete="off">
+      <input type="password" id="gateInput" name="gate" placeholder="접근 암호" autocomplete="current-password" aria-label="접근 암호">
+      <p class="gate-err" id="gateErr" role="alert" hidden></p>
+      <button type="submit" class="btn btn-key" id="gateGo">들어가기</button>
+    </form>
+  </div>
+</div>
 
 <header class="topbar">
   <div class="topbar-in">
@@ -1361,12 +1385,17 @@ a.btn{text-decoration:none}
   /* ======================================================================
      서버 호출 — GitHub Pages 정적 버전 (https://arionmotors.kr/desk/)
      Apps Script 웹 앱 doPost(JSON) 로 fetch POST 한다.
-       요청: { action: 함수이름, payload: 인자 }
+       요청: { action: 함수이름, payload: 인자, key: 접근 암호 }
        응답: { ok: true, data: <서버 함수 반환값> }  /  { ok: false, error: '...' }
+             { ok: false, code: 'ACCESS_DENIED', error: '...' }  → 접근 암호 입력 창
      ====================================================================== */
   var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxfKZS23B9eOLYWH4O15YdKDCs7CzrijErSFqEmeXuLNUbJKF3yiJbLYUFRxOwd_hylfA/exec';
+  var ACCESS_KEY_LS = 'arionDeskAccessKey';
   var BACKEND_UPDATE_MSG = 'Apps Script 백엔드(Code.gs) 1회 업데이트가 필요합니다 — 구글 Apps Script에서 Code.gs를 새 내용으로 붙여넣고 「배포 → 새 버전」으로 한 번만 다시 배포해 주세요.';
   var BACKEND_ACCESS_MSG = BACKEND_UPDATE_MSG + ' (이미 재배포했다면 배포의 액세스 권한을 「모든 사용자」로 바꿔 주세요.)';
+
+  function getAccessKey(){ try{ return localStorage.getItem(ACCESS_KEY_LS) || ''; }catch(e){ return ''; } }
+  function setAccessKey(v){ try{ if(v) localStorage.setItem(ACCESS_KEY_LS, v); else localStorage.removeItem(ACCESS_KEY_LS); }catch(e){} }
 
   function showBackendNotice(msg){
     var box = document.getElementById('backendNotice');
@@ -1375,9 +1404,88 @@ a.btn{text-decoration:none}
     box.hidden = false;
   }
 
+  function showAccessGate(msg){
+    var gate = document.getElementById('accessGate');
+    if(!gate) return;
+    var err = document.getElementById('gateErr');
+    if(err){ if(msg){ err.textContent = msg; err.hidden = false; } else { err.hidden = true; err.textContent = ''; } }
+    gate.hidden = false;
+    var input = document.getElementById('gateInput');
+    if(input){ try{ input.focus(); }catch(e){} }
+  }
+
+  function readServerJson(res){
+    var j = null;
+    try{ j = JSON.parse(res.text); }catch(e){ j = null; }
+    return j;
+  }
+
+  function backendFailureMessage(res){
+    var accessIssue = res.status === 401 || res.status === 403 ||
+      /accounts\.google\.com|Sign in|로그인/i.test(String(res.text || ''));
+    return accessIssue ? BACKEND_ACCESS_MSG : BACKEND_UPDATE_MSG;
+  }
+
+  /* 접근 암호가 맞는지 doPost(loadState) 로 확인한다. 맞으면 true, 틀리면 false */
+  function checkAccessKey(val){
+    return fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'loadState', payload: null, key: val }),
+      redirect: 'follow'
+    }).then(function(r){
+      return r.text().then(function(t){ return { status: r.status, text: t }; });
+    }).then(function(res){
+      var j = readServerJson(res);
+      if(!j || typeof j !== 'object'){
+        var msg = backendFailureMessage(res);
+        showBackendNotice(msg);
+        throw new Error(msg);
+      }
+      if(j.ok === true) return true;
+      if(j.code === 'ACCESS_DENIED') return false;
+      throw new Error((j && j.error) ? j.error : '서버 오류가 발생했습니다.');
+    });
+  }
+
+  function initAccessGate(){
+    var form = document.getElementById('gateForm');
+    if(!form) return;
+    form.addEventListener('submit', function(ev){
+      if(ev && ev.preventDefault) ev.preventDefault();
+      var input = document.getElementById('gateInput');
+      var btn = document.getElementById('gateGo');
+      var err = document.getElementById('gateErr');
+      var val = input ? String(input.value || '').trim() : '';
+      if(!val){ if(err){ err.textContent = '접근 암호를 입력해 주세요.'; err.hidden = false; } return; }
+      var label = btn ? btn.textContent : '';
+      if(btn){ btn.disabled = true; btn.textContent = '확인 중…'; }
+      checkAccessKey(val).then(function(good){
+        if(btn){ btn.disabled = false; btn.textContent = label; }
+        if(good){
+          setAccessKey(val);
+          if(input) input.value = '';
+          var gate = document.getElementById('accessGate');
+          if(gate) gate.hidden = true;
+          var notice = document.getElementById('backendNotice');
+          if(notice) notice.hidden = true;
+          var msg = document.getElementById('listMsg');
+          if(msg) msg.textContent = '';
+          if(typeof ui !== 'undefined' && ui.tab === 'list') loadContracts(false);
+          else loadContracts(true);
+        } else {
+          if(err){ err.textContent = '접근 암호가 맞지 않습니다. 다시 확인해 주세요.'; err.hidden = false; }
+        }
+      }).catch(function(e2){
+        if(btn){ btn.disabled = false; btn.textContent = label; }
+        if(err){ err.textContent = (e2 && e2.message) ? e2.message : '확인하지 못했습니다.'; err.hidden = false; }
+      });
+    });
+  }
+
   function callServer(fnName, arg){
     return new Promise(function(resolve, reject){
-      var body = JSON.stringify({ action: fnName, payload: (arg === undefined ? null : arg) });
+      var body = JSON.stringify({ action: fnName, payload: (arg === undefined ? null : arg), key: getAccessKey() });
       fetch(APPS_SCRIPT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -1386,14 +1494,10 @@ a.btn{text-decoration:none}
       }).then(function(r){
         return r.text().then(function(t){ return { status: r.status, text: t }; });
       }).then(function(res){
-        var j = null;
-        try{ j = JSON.parse(res.text); }catch(e){ j = null; }
+        var j = readServerJson(res);
         if(!j || typeof j !== 'object'){
           /* JSON 이 아닌 HTML(로그인 페이지·오류 페이지)이 돌아온 경우 */
-          var txt = String(res.text || '');
-          var accessIssue = res.status === 401 || res.status === 403 ||
-            /accounts\.google\.com|Sign in|로그인/i.test(txt);
-          var msg = accessIssue ? BACKEND_ACCESS_MSG : BACKEND_UPDATE_MSG;
+          var msg = backendFailureMessage(res);
           showBackendNotice(msg);
           reject(new Error(msg));
           return;
@@ -1402,9 +1506,16 @@ a.btn{text-decoration:none}
           resolve(j.data);
           return;
         }
+        if(j.code === 'ACCESS_DENIED'){
+          showAccessGate(j.error || '접근 암호가 필요합니다.');
+          var denied = new Error('접근 암호가 필요합니다.');
+          denied.code = 'ACCESS_DENIED';
+          reject(denied);
+          return;
+        }
         reject(new Error((j && j.error) ? j.error : '서버 오류가 발생했습니다.'));
       }).catch(function(err){
-        if(err && err.message && (err.message === BACKEND_UPDATE_MSG || err.message === BACKEND_ACCESS_MSG)){
+        if(err && (err.code === 'ACCESS_DENIED' || err.message === BACKEND_UPDATE_MSG || err.message === BACKEND_ACCESS_MSG)){
           reject(err);
           return;
         }
@@ -1414,6 +1525,8 @@ a.btn{text-decoration:none}
       });
     });
   }
+
+  initAccessGate();
 
   /* PC 브라우저에는 문자 앱이 없으므로 기본 이동을 막고, 보낼 본문을 클립보드에 복사해 안내한다. */
   function sendKkebiSms(rec, anchor){
