@@ -1530,10 +1530,29 @@ ul,ol{padding:0;list-style:none}
 
         <!-- 02-2 시에나 로우리무진 -->
         <div class="cp-panel" data-cp-panel="sn-low" hidden>
-          <p class="cp-lead"><strong>시에나 로우리무진</strong> — 순정 루프를 유지하고 리무진 4.0 실내 패키지(1,250만 원)를 담은 구성입니다. 1열 리무진 시트와 2열 풀전동 의전시트, 대리석 바닥·바닥 방음까지 기본으로 들어갑니다.</p>
+          <p class="cp-lead"><strong>시에나 로우리무진</strong> — 순정 루프를 유지한 리무진 라인업입니다. 실내 2.0 패키지(990만 원)와 4.0 패키지(1,250만 원) 중 예산과 용도에 맞게 고르실 수 있고, 원하시면 시에나 로우하이 천장(은하수 포함 790만 원)을 추가 옵션으로 더할 수 있습니다. 4.0 패키지에는 1열 리무진 시트·2열 풀전동 의전시트, 대리석 바닥·바닥 방음·1열 3D 엠보싱 바닥이 기본으로 들어갑니다.</p>
 
-          <div class="pkg-grid is-single">
-            <!-- 시에나 로우리무진 -->
+          <div class="pkg-grid is-2">
+            <!-- 시에나 로우리무진 2.0 -->
+            <article class="pkg-card">
+              <div class="pkg-thumb">
+                <img src="sienna-low-02.jpg" alt="시에나 로우리무진 2.0 — 화이트 외관 프런트 3/4 (스튜디오 화보)" width="1152" height="864" loading="lazy">
+                <span class="pkg-badge">실내 2.0 패키지</span>
+              </div>
+              <div class="pkg-body">
+                <h3 class="pkg-name">시에나 로우리무진 2.0</h3>
+                <p class="pkg-tag">순정 루프 유지 · 리무진 2.0 실내 패키지</p>
+                <div class="pkg-price"><strong>990</strong><span class="unit">만 원~</span><span class="vat">차량가 별도 · 부가세 포함</span></div>
+                <ul class="pkg-list">
+                  <li>리무진 2.0 실내 패키지 구성</li>
+                  <li>1열 리무진 시트 · 2열 의전 시트 구성</li>
+                  <li>대리석 바닥 · 바닥 방음 · 아리온 바디킷 추가 선택 가능</li>
+                  <li>시에나 로우하이 천장 (은하수 포함) 옵션 추가 가능 (790만 원)</li>
+                </ul>
+                <button class="btn btn-soft pkg-cta" type="button" data-build-vehicle="sienna" data-build-trim="sienna_low_20">이 구성으로 견적 내기</button>
+              </div>
+            </article>
+            <!-- 시에나 로우리무진 4.0 -->
             <article class="pkg-card">
               <div class="pkg-thumb">
                 <img src="sienna-low-01.jpg" alt="시에나 로우리무진 — 화이트 외관 정면 (스튜디오 화보)" width="1152" height="864" loading="lazy">
@@ -1549,6 +1568,7 @@ ul,ol{padding:0;list-style:none}
                   <li>대리석 바닥 (탄성 바닥 업그레이드 +44만 원) + 도어 웰컴스텝</li>
                   <li>바닥 방음 + 1열 3D 엠보싱 바닥</li>
                   <li>아리온 바디킷 · 풀 트리밍 · 냉장고 · 카본핸들 추가 선택 가능</li>
+                  <li>시에나 로우하이 천장 (은하수 포함) 옵션 추가 가능 (790만 원)</li>
                 </ul>
                 <button class="btn btn-soft pkg-cta" type="button" data-build-vehicle="sienna" data-build-trim="sienna_low">이 구성으로 견적 내기</button>
               </div>
@@ -2383,6 +2403,7 @@ ul,ol{padding:0;list-style:none}
     { id:'roof_sienna', cat:'루프·천장', name:'시에나 전용 하이루프', spec:'34인치 와이드 커브드 모니터 · 안드로이드 셋탑박스 · 천정 LED·무드등', price:16000000, vehicles:['sienna'] },
     { id:'roof_lowhigh', cat:'루프·천장', name:'로우하이 천장 (9cm 업)', spec:'순정 대비 9cm 업 · 중앙등 · 양쪽 사이드 앰비언트 등 · 지하주차장 진입 가능한 실용 9cm 천장 업', price:3500000, trims:['carnival_low','sienna_low'] },
     { id:'ceiling_tv', cat:'루프·천장', name:'천장형 TV', spec:'천장형 TV (추가 165만 원, 부가세 포함) · 로우하이 천장에 장착하는 천장형 TV', price:1650000, trims:['carnival_low','sienna_low'] },
+    { id:'roof_sienna_lowhigh', cat:'루프·천장', name:'시에나 로우하이 천장 (은하수 포함)', spec:'순정 루프 기반 로우하이 천장 개조 · 은하수 무드등 포함 (시에나 로우리무진 옵션)', price:7900000, trims:['sienna_low','sienna_low_20'] },
     { id:'starlight', cat:'루프·천장', name:'스타라이트 (은하수 조명)', spec:'천장 전체 광섬유 스타라이트 무드 조명', price:2200000 },
 
     { id:'marble_floor', cat:'바닥·방음', name:'대리석 바닥', spec:'고급 마블 패턴 리무진 바닥 시공 (도어 웰컴 스텝 포함)', price:1650000 },
@@ -2469,6 +2490,18 @@ ul,ol{padding:0;list-style:none}
         '후륜 강성 스프링 + 암막 천 커튼(2·3열·트렁크)'
       ],
       included:['roof_ka','marble_floor','sound_floor','emboss_floor','seat_bed','seat_vip','desk_table','spring','curtain','sidestep_elec','bodykit','grill']
+    },
+    {
+      id:'sienna_low_20', vehicle:'sienna', name:'시에나 로우리무진 2.0', priceMain:'990', price:9900000,
+      badge:'실내 2.0 패키지',
+      tag:'순정 루프 유지 · 리무진 2.0 실내 패키지',
+      features:[
+        '리무진 2.0 실내 패키지 구성',
+        '1열 리무진 시트 · 2열 의전 시트 구성',
+        '대리석 바닥 · 바닥 방음 · 아리온 바디킷 추가 선택 가능',
+        '시에나 로우하이 천장 (은하수 포함 790만 원) 옵션 추가 가능'
+      ],
+      included:[]
     },
     {
       id:'sienna_low', vehicle:'sienna', name:'시에나 로우리무진', priceMain:'1,250', price:12500000,
