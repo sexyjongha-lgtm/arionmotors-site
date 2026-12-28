@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>페이지를 이동하고 있습니다 — 아리온모터스</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070A10">
+<meta name="color-scheme" content="dark">
+<noscript><meta http-equiv="refresh" content="1; url=/"></noscript>
+<script>
+/* 아리온모터스 arionmotors.kr — 옛 주소(크리에이터링크 시절) → 새 홈페이지 섹션 자동 연결
+   GitHub Pages 는 없는 주소 요청에 이 404.html 을 돌려줍니다. */
+(function () {
+  function resolveArionTarget(rawPath) {
+    var path = rawPath || "/";
+    try { path = decodeURIComponent(path); } catch (e) {}
+    path = path.replace(/\/+$/, "");
+    if (!path) path = "/";
+    var key = path.toLowerCase();
+
+    if (key === "/carnival-프라임" || key === "/carnival-마제스티" || key === "/카니발-로우-리무진") return "/#carnival";
+    if (key === "/sienna-하이리무진" || key === "/sienna-로우리무진") return "/#sienna";
+    if (key === "/전시장찾기") return "/#location-map";
+    if (key === "/구매상담신청" || key === "/방문상담신청" || key === "/문의사항" || key === "/price" || key === "/config") return "/#builder";
+    if (key === "/출고차량") return "/#gallery";
+    if (key === "/회사소개" || key === "/intro" || key === "/intro/view" || key.indexOf("/intro/view/") === 0 || key === "/공지사항") return "/";
+    if (key === "/" || key === "/index.html") return null; /* 루트로 서빙된 경우 무한 이동 방지 */
+    return "/";
+  }
+
+  window.__arionResolveTarget = resolveArionTarget;
+  var target = resolveArionTarget(location.pathname);
+  if (target) {
+    window.__arionTarget = target;
+    location.replace(target);
+  }
+})();
+</script>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#070A10;
+  --surface:#0E1420;
+  --line:rgba(125,163,255,.20);
+  --text:#E7ECF5;
+  --text-2:#C5CEDD;
+  --muted:#8E9AAE;
+  --faint:#6C7890;
+  --blue:#2F6BFF;
+  --blue-2:#8FB4FF;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:32px 20px;
+  background:
+    radial-gradient(900px 520px at 78% -8%, rgba(47,107,255,.24), rgba(47,107,255,0) 62%),
+    radial-gradient(720px 460px at 8% 108%, rgba(37,84,214,.20), rgba(37,84,214,0) 60%),
+    linear-gradient(180deg,#070A10 0%,#0A0F1A 100%);
+  color:var(--text);
+  font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+main{
+  width:min(100%,560px);
+  text-align:center;
+  padding:46px 28px 36px;
+  background:linear-gradient(180deg,rgba(18,25,40,.88),rgba(10,15,25,.92));
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.05);
+}
+.logo{display:block;height:46px;width:auto;margin:0 auto 22px;opacity:.95}
+.code{
+  display:inline-block;
+  margin:0 0 20px;
+  padding:6px 15px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  color:var(--blue-2);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.28em;
+  text-indent:.28em;
+  line-height:1;
+}
+h1{
+  margin:0 0 14px;
+  font-family:"Hahmlet","Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",serif;
+  font-weight:500;
+  font-size:clamp(24px,5.4vw,32px);
+  line-height:1.38;
+  letter-spacing:-.01em;
+  color:#F4F7FF;
+}
+.lead{margin:0 0 8px;font-size:15.5px;line-height:1.72;color:var(--text-2)}
+.hint{margin:0 0 26px;font-size:13px;line-height:1.6;color:var(--muted)}
+.fallback{animation:rise .55s ease .95s both}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:52px;
+  padding:0 30px;
+  border-radius:10px;
+  background:linear-gradient(180deg,#4C82FF 0%,#2C63E6 100%);
+  color:#FFFFFF;
+  font-size:15.5px;
+  font-weight:700;
+  letter-spacing:-.01em;
+  text-decoration:none;
+  box-shadow:0 14px 34px rgba(44,99,230,.38), inset 0 1px 0 rgba(255,255,255,.25);
+  transition:transform .15s ease, filter .15s ease;
+}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn:focus-visible{outline:2px solid #9DBBFF;outline-offset:3px}
+.path{margin:24px 0 0;font-size:12px;line-height:1.6;color:var(--faint);word-break:break-all}
+@media (prefers-reduced-motion:reduce){.fallback{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="/logo-arion-white.png" alt="아리온모터스 ARION MOTORS" width="59" height="46">
+  <p class="code">404</p>
+  <h1>페이지를 이동하고 있습니다</h1>
+  <p class="lead">잠시 후 아리온모터스 홈페이지의 해당 위치로<br>자동으로 안내해 드립니다.</p>
+  <p class="hint">자동으로 이동되지 않으면 아래 버튼을 눌러 주세요.</p>
+  <div class="fallback">
+    <a class="btn" id="homeBtn" href="/">아리온모터스 홈으로 이동</a>
+  </div>
+  <p class="path" id="pathNote" aria-hidden="true"></p>
+</main>
+<script>
+(function () {
+  var btn = document.getElementById('homeBtn');
+  if (btn && window.__arionTarget) btn.setAttribute('href', window.__arionTarget);
+  var note = document.getElementById('pathNote');
+  if (note) {
+    var shown = location.pathname || '/';
+    try { shown = decodeURIComponent(shown); } catch (e) {}
+    note.textContent = '요청 주소 · ' + shown;
+  }
+})();
+</script>
+</body>
+</html>
