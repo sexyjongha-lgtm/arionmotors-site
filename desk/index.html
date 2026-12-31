@@ -749,7 +749,7 @@ a.btn{text-decoration:none}
             <input type="radio" name="source" value="carnival_new">
             <span class="pick-body">
               <span class="pick-name">카니발 9인승 신차</span>
-              <span class="pick-sub">기아 2027년형 · 엔진 2종 · 트림 5종 · 외장색 · 순정옵션 · 출고 탁송비 25만 원</span>
+              <span class="pick-sub">기아 2027년형 · 엔진 2종 · 트림 5종 · 외장/실내 색상 · 순정옵션 · 출고 탁송비 25만 원</span>
             </span>
           </label>
           <label class="pick">
@@ -785,6 +785,9 @@ a.btn{text-decoration:none}
 
           <div class="subhead"><h3>외장색</h3><span class="subnote" id="colorNote"></span></div>
           <div class="swatch-grid" id="colorGrid" role="radiogroup" aria-label="외장색"></div>
+
+          <div class="subhead"><h3>실내 색상</h3><span class="subnote" id="intColorNote"></span></div>
+          <div class="swatch-grid" id="intColorGrid" role="radiogroup" aria-label="실내 색상"></div>
 
           <div class="subhead"><h3>기아 순정 옵션</h3><span class="subnote" id="kiaOptNote"></span></div>
           <div class="kiaopt-grid" id="kiaOptGrid"></div>
@@ -1258,11 +1261,12 @@ a.btn{text-decoration:none}
       { id:'hev', name:'1.6 터보 하이브리드', spec:'1.6 터보 하이브리드 · 6AT · 54.0kW 구동 모터', price:4550000 }
     ],
     trims: [
-      { id:'prestige',  name:'프레스티지', price:36860000, tag:'기본 트림 · 18인치 휠', colors:['ivory','pantera','snow','aurora'] },
-      { id:'noble',     name:'노블레스',   price:41210000, tag:'12.3인치 클러스터 · 파노라믹 디스플레이 기본', colors:['ivory','pantera','snow','aurora'] },
-      { id:'signature', name:'시그니처',   price:44560000, tag:'가죽시트 · 에르고 모션 시트 · 220V 인버터', colors:['ivory','pantera','snow','aurora'] },
-      { id:'xline',     name:'X-Line',     price:45320000, tag:'전용 외장 · 19인치 블랙 휠 · 스타일 기본', colors:['snow','aurora','ceramic'] },
-      { id:'blackedition', name:'블랙 에디션', price:45920000, tag:'블랙 특화 외장 · 19인치 다크 그레이 휠 · 스타일 기본', colors:['pantera','snow','aurora'] }
+      /* ints = 모든 엔진 공통 선택 가능 · intsHev = 1.6 터보 하이브리드 선택 시에만 추가 선택 가능 */
+      { id:'prestige',  name:'프레스티지', price:36860000, tag:'기본 트림 · 18인치 휠', colors:['ivory','pantera','snow','aurora'], ints:['taupe'] },
+      { id:'noble',     name:'노블레스',   price:41210000, tag:'12.3인치 클러스터 · 파노라믹 디스플레이 기본', colors:['ivory','pantera','snow','aurora'], ints:['taupe','cotton'] },
+      { id:'signature', name:'시그니처',   price:44560000, tag:'가죽시트 · 에르고 모션 시트 · 220V 인버터', colors:['ivory','pantera','snow','aurora'], ints:['taupe','cotton'], intsHev:['navy'] },
+      { id:'xline',     name:'X-Line',     price:45320000, tag:'전용 외장 · 19인치 블랙 휠 · 스타일 기본', colors:['snow','aurora','ceramic'], ints:['taupe','cotton'], intsHev:['navy'] },
+      { id:'blackedition', name:'블랙 에디션', price:45920000, tag:'블랙 특화 외장 · 19인치 다크 그레이 휠 · 스타일 기본', colors:['pantera','snow','aurora'], ints:['black'] }
     ],
     colors: {
       ivory:   { name:'아이보리 실버',    code:'ISG', price:0,     hex:'#D8D7D0' },
@@ -1270,6 +1274,14 @@ a.btn{text-decoration:none}
       snow:    { name:'스노우 화이트 펄', code:'SWP', price:80000, hex:'#F1F2F0' },
       aurora:  { name:'오로라 블랙 펄',   code:'ABP', price:0,     hex:'#1E2126' },
       ceramic: { name:'세라믹 실버',      code:'C4S', price:0,     hex:'#B4B9BD' }
+    },
+    /* 기아 공식 실내(내장) 인테리어 색상 4종 — 추가금 없음
+       토프: 프레스티지 기본 · 토프/코튼 베이지: 노블레스 이상 · 네이비 그레이: 시그니처·X-Line 하이브리드 전용 · 블랙: 블랙 에디션 전용 */
+    ints: {
+      taupe:  { name:'토프',          hex:'#8A7765' },
+      cotton: { name:'코튼 베이지',   hex:'#D8CCB8' },
+      navy:   { name:'네이비 그레이', hex:'#3F4A5A' },
+      black:  { name:'블랙',          hex:'#1B1C1F' }
     },
     opts: [
       { id:'conv',       name:'컨비니언스', spec:'하이패스 자동결제 시스템 · 스마트폰 무선충전 · 스마트 파워 슬라이딩 도어', price:1100000, trims:['prestige'] },
@@ -1282,8 +1294,8 @@ a.btn{text-decoration:none}
       { id:'hud',        name:'HUD + 빌트인 캠 2', spec:'헤드업 디스플레이 · 빌트인 캠 2 · 증강현실 내비게이션', price:1200000, trims:['noble','signature','xline','blackedition'] },
       { id:'bose',       name:'BOSE 프리미엄 사운드', spec:'BOSE 프리미엄 사운드 (12스피커, 외장앰프)', price:900000, trims:['signature','xline','blackedition'] },
       { id:'sunroof',    name:'듀얼 선루프', spec:'1·2열 듀얼 선루프', price:800000, trims:['noble','signature','xline','blackedition'] },
-      { id:'mycomfort',  name:'마이컴포트 패키지', spec:'기아 순정 액세서리 · 빌트인 공기청정기(H13 헤파필터) · 냉·온 컵홀더(1·2열)', price:1260000, trims:['noble','signature','xline'], accessory:true, conflicts:['rse'] },
-      { id:'rse',        name:'후석 스마트 엔터테인먼트 시스템', spec:'기아 순정 액세서리 · 14.6인치 Full HD 듀얼 모니터(좌/우 독립 · 유선 미러링)', price:2730000, trims:['noble','signature','xline','blackedition'], accessory:true, conflicts:['mycomfort'] },
+      { id:'mycomfort',  name:'마이컴포트 패키지', spec:'기아 순정 액세서리 · 빌트인 공기청정기(H13 헤파필터) · 냉·온 컵홀더(1·2열)', price:1260000, trims:['noble','signature','xline'], accessory:true, conflicts:['rse'], blockInts:['navy'] },
+      { id:'rse',        name:'후석 스마트 엔터테인먼트 시스템', spec:'기아 순정 액세서리 · 14.6인치 Full HD 듀얼 모니터(좌/우 독립 · 유선 미러링)', price:2730000, trims:['noble','signature','xline','blackedition'], accessory:true, conflicts:['mycomfort'], blockInts:['navy'] },
       { id:'xstep',      name:'X-Line 특화 사이드 스텝 / LED 테일게이트 램프', spec:'기아 순정 액세서리 · X-Line 전용', price:570000, trims:['xline'], accessory:true }
     ]
   };
@@ -1339,6 +1351,7 @@ a.btn{text-decoration:none}
     engine: lsGet('engine', null),
     kiaTrim: lsGet('kiaTrim', null),
     color: lsGet('color', null),
+    kiaInt: lsGet('kiaInt', null),
     kiaOpts: {},
     siennaTrim: lsGet('siennaTrim', null),
     siennaExt: lsGet('siennaExt', null),
@@ -1363,6 +1376,7 @@ a.btn{text-decoration:none}
   if(!getKiaTrim(state.kiaTrim)) state.kiaTrim = null;
   if(!getKiaEngine(state.engine)) state.engine = null;
   if(!KIA.colors[state.color]) state.color = null;
+  if(!KIA.ints[state.kiaInt]) state.kiaInt = null;
   if(!SIENNA.trims.some(function(t){ return t.id === state.siennaTrim; })) state.siennaTrim = null;
   if(!SIENNA.ext.some(function(c){ return c.id === state.siennaExt; })) state.siennaExt = null;
   if(!SIENNA.int.some(function(c){ return c.id === state.siennaInt; })) state.siennaInt = null;
@@ -1781,6 +1795,13 @@ a.btn{text-decoration:none}
   function getKiaTrim(id){ for(var i=0;i<KIA.trims.length;i++){ if(KIA.trims[i].id === id) return KIA.trims[i]; } return null; }
   function getKiaEngine(id){ for(var i=0;i<KIA.engines.length;i++){ if(KIA.engines[i].id === id) return KIA.engines[i]; } return null; }
   function getKiaOpt(id){ for(var i=0;i<KIA.opts.length;i++){ if(KIA.opts[i].id === id) return KIA.opts[i]; } return null; }
+  function getKiaInt(id){ return id ? (KIA.ints[id] || null) : null; }
+  function kiaIntIdsFor(trim, engineId){
+    if(!trim) return [];
+    var ids = (trim.ints || []).slice();
+    if(engineId === 'hev' && trim.intsHev) ids = ids.concat(trim.intsHev);
+    return ids;
+  }
   function getSiennaTrim(id){ for(var i=0;i<SIENNA.trims.length;i++){ if(SIENNA.trims[i].id === id) return SIENNA.trims[i]; } return null; }
   function getSiennaExt(id){ for(var i=0;i<SIENNA.ext.length;i++){ if(SIENNA.ext[i].id === id) return SIENNA.ext[i]; } return null; }
   function getSiennaInt(id){ for(var i=0;i<SIENNA.int.length;i++){ if(SIENNA.int[i].id === id) return SIENNA.int[i]; } return null; }
@@ -1870,6 +1891,7 @@ a.btn{text-decoration:none}
   function kiaOptStatus(o){
     var t = getKiaTrim(state.kiaTrim);
     if(!t || o.trims.indexOf(t.id) === -1) return 'hidden';
+    if(o.blockInts && state.kiaInt && o.blockInts.indexOf(state.kiaInt) !== -1) return 'hidden';
     var req = o.requires && o.requires[t.id];
     if(req && !state.kiaOpts[req]) return 'locked';
     return 'ok';
@@ -1881,14 +1903,16 @@ a.btn{text-decoration:none}
     var tr = getKiaTrim(state.kiaTrim);
     var en = getKiaEngine(state.engine);
     var col = state.color ? (KIA.colors[state.color] || null) : null;
+    var intc = getKiaInt(state.kiaInt);
     if(state.source !== 'carnival_new'){
-      return { applies:false, chosen:false, total:0, optTotal:0, opts:[], trim:tr, engine:en, color:col };
+      return { applies:false, chosen:false, total:0, optTotal:0, opts:[], trim:tr, engine:en, color:col, intc:intc };
     }
-    if(!tr) return { applies:true, chosen:false, total:0, optTotal:0, opts:[], trim:null, engine:en, color:col };
+    if(!tr) return { applies:true, chosen:false, total:0, optTotal:0, opts:[], trim:null, engine:en, color:col, intc:null };
     if(col && tr.colors.indexOf(state.color) === -1) col = null;
+    if(intc && kiaIntIdsFor(tr, state.engine).indexOf(state.kiaInt) === -1) intc = null;
     var opts = selectedKiaOpts();
     var optTotal = opts.reduce(function(s,o){ return s + kiaOptPrice(o); }, 0);
-    return { applies:true, chosen:true, trim:tr, engine:en, color:col, opts:opts, optTotal:optTotal,
+    return { applies:true, chosen:true, trim:tr, engine:en, color:col, intc:intc, opts:opts, optTotal:optTotal,
       total:tr.price + (en ? en.price : 0) + (col ? col.price : 0) + optTotal };
   }
 
@@ -1947,15 +1971,16 @@ a.btn{text-decoration:none}
       var lines = [
         { k:'트림', v: kv.trim.name + ' (' + fmtWon(kv.trim.price) + ')' },
         { k:'엔진', v: kv.engine ? (kv.engine.name + (kv.engine.price ? ' (+' + fmtWon(kv.engine.price) + ')' : '')) : '미선택' },
-        { k:'외장색', v: kv.color ? (kv.color.name + (kv.color.price ? ' (+' + fmtWon(kv.color.price) + ')' : '')) : '미선택' }
+        { k:'외장색', v: kv.color ? (kv.color.name + (kv.color.price ? ' (+' + fmtWon(kv.color.price) + ')' : '')) : '미선택' },
+        { k:'실내색', v: kv.intc ? (kv.intc.name + ' 인테리어') : '미선택' }
       ];
       kv.opts.forEach(function(o){ lines.push({ k:'순정옵션', v: o.name + ' (+' + fmtWon(kiaOptPrice(o)) + ')' }); });
       return {
         source:'carnival_new', family:'carnival', short:'기아 카니발 9인승 신차',
-        label:'기아 카니발 9인승 · ' + kv.trim.name + (kv.engine ? ' · ' + kv.engine.name : '') + (kv.color ? ' · ' + kv.color.name : ''),
+        label:'기아 카니발 9인승 · ' + kv.trim.name + (kv.engine ? ' · ' + kv.engine.name : '') + (kv.color ? ' · ' + kv.color.name : '') + (kv.intc ? ' · 실내 ' + kv.intc.name : ''),
         lines:lines,
         engine:kv.engine ? kv.engine.name : '', engine_id:kv.engine ? kv.engine.id : '', trim:kv.trim.name, trim_id:kv.trim.id,
-        color:kv.color ? kv.color.name : '', color_id:state.color || '', interior:'', interior_id:'',
+        color:kv.color ? kv.color.name : '', color_id:state.color || '', interior:kv.intc ? kv.intc.name : '', interior_id:kv.intc ? state.kiaInt : '',
         kiaOptions: kv.opts.map(function(o){ return { id:o.id, name:o.name, price:kiaOptPrice(o) }; }),
         amount: kv.total, hasVehiclePrice: true, chosen:true
       };
@@ -2042,6 +2067,15 @@ a.btn{text-decoration:none}
       lsSet('color', state.color);
     }
   }
+  /* 실내 색상 — 트림·엔진에서 고를 수 없는 색이면 기본(토프, 없으면 첫 색)으로 맞춘다 */
+  function fixKiaInterior(){
+    var ids = kiaIntIdsFor(getKiaTrim(state.kiaTrim), state.engine);
+    if(!ids.length){ state.kiaInt = null; lsSet('kiaInt', state.kiaInt); return; }
+    if(!state.kiaInt || ids.indexOf(state.kiaInt) === -1){
+      state.kiaInt = (ids.indexOf('taupe') !== -1) ? 'taupe' : ids[0];
+      lsSet('kiaInt', state.kiaInt);
+    }
+  }
   function fixSiennaState(){
     if(SIENNA.trims.every(function(t){ return t.id !== state.siennaTrim; })) state.siennaTrim = null;
     if(!SIENNA.ext.some(function(c){ return c.id === state.siennaExt; })) state.siennaExt = null;
@@ -2090,6 +2124,33 @@ a.btn{text-decoration:none}
       $('colorNote').textContent = '트림 미선택';
     }
 
+    var intIds = kiaIntIdsFor(tr, state.engine);
+    if(tr && intIds.length){
+      if(!state.kiaInt || intIds.indexOf(state.kiaInt) === -1){
+        state.kiaInt = (intIds.indexOf('taupe') !== -1) ? 'taupe' : intIds[0];
+        lsSet('kiaInt', state.kiaInt);
+      }
+      $('intColorGrid').innerHTML = intIds.map(function(iid){
+        var c = KIA.ints[iid];
+        var checked = state.kiaInt === iid ? ' checked' : '';
+        return '<label class="swatch"><input type="radio" name="kiaintcolor" value="' + iid + '"' + checked + '>' +
+          '<span class="swatch-body"><span class="swatch-chip" style="background:' + c.hex + '"></span>' +
+          '<span class="swatch-txt"><span class="swatch-name">' + esc(c.name) + '</span>' +
+          '<span class="swatch-meta">인테리어 · 추가금 없음' + (iid === 'navy' ? ' · 하이브리드 전용' : '') + '</span></span></span></label>';
+      }).join('');
+      var intNote = '';
+      if(tr.id === 'prestige') intNote = '1색 · 토프 (프레스티지 기본)';
+      else if(tr.id === 'blackedition') intNote = '1색 · 블랙 (블랙 에디션 전용)';
+      else if(tr.intsHev && state.engine === 'hev') intNote = '3색 · 토프 · 코튼 베이지 · 네이비 그레이(하이브리드 전용)';
+      else if(tr.intsHev) intNote = '2색 · 토프 · 코튼 베이지 (하이브리드 선택 시 네이비 그레이 추가)';
+      else intNote = '2색 · 토프 · 코튼 베이지';
+      if(state.kiaInt === 'navy') intNote += ' · 네이비 그레이 선택 시 후석 엔터테인먼트·마이컴포트 불가';
+      $('intColorNote').textContent = intNote;
+    } else {
+      $('intColorGrid').innerHTML = '<p class="foot-note" style="grid-column:1/-1">트림을 먼저 선택하면 선택 가능한 실내 색상이 표시됩니다 · 미선택</p>';
+      $('intColorNote').textContent = '트림 미선택';
+    }
+
     if(!tr){
       $('kiaOptGrid').innerHTML = '<p class="foot-note" style="grid-column:1/-1">트림을 선택하면 기아 순정 선택품목이 여기에 표시됩니다.</p>';
       $('kiaOptNote').textContent = '트림을 먼저 선택해 주세요 · 미선택';
@@ -2132,6 +2193,7 @@ a.btn{text-decoration:none}
     else if(tr.id === 'blackedition') $('kiaOptFoot').innerHTML = '<b>블랙 에디션 기본 포함</b> · 12.3인치 클러스터 · 가죽시트 · 에르고 모션 시트 · 220V 인버터 · 19인치 다크 그레이 휠 · 블랙 스웨이드 헤드라이닝';
     else if(tr.id === 'noble' || tr.id === 'signature') $('kiaOptFoot').innerHTML = '<b>' + esc(tr.name) + ' 기본 포함</b> · 컨비니언스(스마트 파워 슬라이딩 도어 · 하이패스 · 무선충전) · 12.3인치 클러스터';
     else $('kiaOptFoot').innerHTML = '<b>프레스티지</b> · 드라이브 와이즈·모니터링 팩은 12.3인치 클러스터를 먼저 선택해야 고를 수 있습니다.';
+    if(state.kiaInt === 'navy') $('kiaOptFoot').innerHTML += '<br><b>네이비 그레이 인테리어</b> 선택 시 후석 스마트 엔터테인먼트 시스템 · 마이컴포트 패키지는 선택할 수 없습니다.';
   }
 
   function renderSiennaPanel(){
@@ -2888,7 +2950,7 @@ a.btn{text-decoration:none}
       L.push('- 파워트레인: ' + (en ? en.name : '미선택'));
       L.push('- 트림: ' + tr.name + ' (' + fmtWon(trimPrice) + ')');
       L.push('- 외장 색상: ' + (col ? col.name + ' (' + col.code + ')' + (col.price ? ' +' + fmtWon(col.price) : '') : '미선택'));
-      if(state.interior) L.push('- 내장 색상: ' + state.interior);
+      L.push('- 실내 색상: ' + (kv.intc ? kv.intc.name + ' 인테리어' : '미선택'));
       L.push('');
       L.push('■ 순정 선택 옵션');
       if(kv.opts.length){
@@ -3415,6 +3477,7 @@ a.btn{text-decoration:none}
       state.engine = v.engine_id || null;
       state.kiaTrim = v.trim_id || null;
       state.color = v.color_id || null;
+      state.kiaInt = v.interior_id || null;
       state.kiaOpts = {};
       (v.kia_options || []).forEach(function(o){ if(o && o.id){ state.kiaOpts[o.id] = true; lsSet('kiaopt.' + o.id, true); } });
     } else if(src === 'sienna_new'){
@@ -3448,9 +3511,10 @@ a.btn{text-decoration:none}
       state.regDoc = null;
     }
 
-    ['source','engine','kiaTrim','color','siennaTrim','siennaExt','siennaInt','pkg','promo','ownedMemo','customer','phone','email','vehreg','rrn','memo','deposit','interim','interimManual','discount'].forEach(function(k){ lsSet(k, state[k]); });
+    ['source','engine','kiaTrim','color','kiaInt','siennaTrim','siennaExt','siennaInt','pkg','promo','ownedMemo','customer','phone','email','vehreg','rrn','memo','deposit','interim','interimManual','discount'].forEach(function(k){ lsSet(k, state[k]); });
 
     fixKiaColor();
+    fixKiaInterior();
     fixSiennaState();
     ensurePackage();
     pruneKiaOpts();
@@ -3507,7 +3571,12 @@ a.btn{text-decoration:none}
   $('engineGrid').addEventListener('change', function(e){
     var t = e.target;
     if(!t || t.name !== 'kiaengine') return;
-    state.engine = t.value; lsSet('engine', state.engine); syncInterimAuto(); renderSummary();
+    state.engine = t.value; lsSet('engine', state.engine);
+    fixKiaInterior();
+    pruneKiaOpts();
+    syncInterimAuto();
+    renderKiaPanel();
+    renderSummary();
   });
 
   $('trimGrid').addEventListener('change', function(e){
@@ -3515,6 +3584,7 @@ a.btn{text-decoration:none}
     if(!t || t.name !== 'kiatrim') return;
     state.kiaTrim = t.value; lsSet('kiaTrim', state.kiaTrim);
     fixKiaColor();
+    fixKiaInterior();
     pruneKiaOpts();
     syncInterimAuto();
     renderKiaPanel();
@@ -3525,6 +3595,15 @@ a.btn{text-decoration:none}
     var t = e.target;
     if(!t || t.name !== 'kiacolor') return;
     state.color = t.value; lsSet('color', state.color); syncInterimAuto(); renderSummary();
+  });
+
+  $('intColorGrid').addEventListener('change', function(e){
+    var t = e.target;
+    if(!t || t.name !== 'kiaintcolor') return;
+    state.kiaInt = t.value; lsSet('kiaInt', state.kiaInt);
+    pruneKiaOpts();
+    renderKiaPanel();
+    renderSummary();
   });
 
   $('kiaOptGrid').addEventListener('change', function(e){
@@ -3747,7 +3826,7 @@ a.btn{text-decoration:none}
     var dead = [];
     try{ for(var i=0;i<localStorage.length;i++){ var k = localStorage.key(i); if(k && k.indexOf(PREFIX) === 0) dead.push(k); } }catch(e){}
     dead.forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
-    state.source = null; state.engine = null; state.kiaTrim = null; state.color = null;
+    state.source = null; state.engine = null; state.kiaTrim = null; state.color = null; state.kiaInt = null;
     state.kiaOpts = {};
     state.siennaTrim = null; state.siennaExt = null; state.siennaInt = null;
     state.pkg = null; state.promo = false;
@@ -3943,6 +4022,7 @@ a.btn{text-decoration:none}
      ====================================================================== */
   (function init(){
     fixKiaColor();
+    fixKiaInterior();
     fixSiennaState();
     ensurePackage();
     pruneKiaOpts();
