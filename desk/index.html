@@ -328,6 +328,26 @@ h1,h2,h3,h4,p,figure{margin:0}
 .qchip:active{transform:scale(.96)}
 .qchip[aria-pressed="true"]{background:var(--key); color:var(--on-key)}
 
+/* ── 색상 선택 (시트·천장·커튼·도어스커프·바디킷·고정식 사이드스텝) ── */
+.color-grid{display:flex; flex-direction:column; gap:10px}
+.color-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; min-width:0}
+.color-label{flex:none; min-width:132px; font-size:13.5px; font-weight:700; color:var(--text)}
+.color-chips{display:flex; flex-wrap:wrap; align-items:center; gap:6px; min-width:0}
+.color-chip{min-height:44px; padding:0 16px; border-radius:999px; background:var(--fill); color:var(--quiet); font-size:13.5px; font-weight:700; display:inline-flex; align-items:center; gap:7px; border:1.5px solid transparent; transition:background-color .15s ease, color .15s ease, border-color .15s ease; white-space:nowrap}
+.color-chip:active{transform:scale(.97)}
+.color-chip[aria-pressed="true"]{background:var(--card); color:var(--text); border-color:var(--key); box-shadow:0 1px 4px rgb(0 0 0 / .10)}
+.color-chip .swatch-dot{flex:none; width:13px; height:13px; border-radius:50%; border:1px solid rgb(0 0 0 / .22)}
+.color-etc{min-height:44px; width:220px; max-width:100%; padding:0 12px; border-radius:12px; border:1px solid var(--fill-2); background:var(--fill); color:var(--text); font-size:14px; font-weight:600}
+.color-etc:focus{outline:2px solid var(--key); outline-offset:1px}
+.sum-rows .is-colors dd{white-space:normal; text-align:right; font-size:12.5px; font-weight:600; color:var(--quiet)}
+
+/* ── 발주용 복사 (기아·도요타 영업사원 전달용) ── */
+.order-text{display:block; width:100%; min-height:300px; margin-top:12px; padding:12px; border-radius:12px; border:1px solid var(--fill-2); background:var(--fill); color:var(--text); font-family:inherit; font-size:13px; line-height:1.55; white-space:pre-wrap; resize:vertical}
+.order-text:focus{outline:2px solid var(--key); outline-offset:1px}
+.order-msg{margin:10px 0 0; font-size:12.5px; font-weight:600; line-height:1.45; word-break:keep-all}
+.order-msg.is-ok{color:var(--ok)}
+.order-msg.is-err{color:var(--danger)}
+
 /* ── 요약 카드 ── */
 .summary{min-width:0}
 .sum-head h2{font-size:17px; font-weight:800; letter-spacing:-.01em}
@@ -537,6 +557,16 @@ a.btn{text-decoration:none}
 .ps-bank-acc{flex:1 1 auto; min-width:0; font-size:18px; font-weight:800; letter-spacing:.01em; color:#111214; line-height:1.3; white-space:nowrap; font-variant-numeric:tabular-nums}
 .ps-bank-owner{flex:none; font-size:12px; font-weight:700; color:#22262B; line-height:1.4; white-space:nowrap}
 
+/* ── 색상 선택 (A4 시트) ── */
+.ps-colors-sec h2{margin-bottom:4px}
+.ps-colors{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:4px 10px}
+.ps-color{display:flex; align-items:baseline; gap:8px; min-width:0; padding:4px 8px; border-radius:3px; background:#F6F7F9; font-size:10.5px; line-height:1.35; break-inside:avoid; page-break-inside:avoid}
+.ps-color span{flex:none; color:#5A5F66; font-size:9.2px; line-height:1.5; white-space:nowrap}
+.ps-color b{font-weight:700; min-width:0; overflow-wrap:anywhere}
+
+/* ── 발주서 인쇄 시트 ── */
+.ps-order-text{margin:12px 0 0; font-family:inherit; font-size:11px; line-height:1.6; white-space:pre-wrap; word-break:keep-all; color:#111214}
+
 /* ── 상단 배너 (로고 + 대표 스튜디오 화보 1장) ── */
 .desk-hero{margin:0 0 16px; border-radius:var(--r-lg); overflow:hidden; background:#0C0D10; border:1px solid rgb(255 255 255 / .08); box-shadow:var(--shadow)}
 .dh-head{display:flex; align-items:center; justify-content:space-between; gap:12px 20px; flex-wrap:wrap; padding:18px 20px 16px; background:#0C0D10}
@@ -596,20 +626,43 @@ a.btn{text-decoration:none}
 }
 .toast.is-on{opacity:1; visibility:visible; transform:translateX(-50%) translateY(0)}
 
-/* ── 인쇄 ── */
+/* ── 인쇄 (A4 세로 · 좌우/상하 안 잘림) ── */
 @media print{
   @page{size:A4 portrait; margin:10mm}
-  html, body{background:#fff !important}
+  /* 미리보기 오버레이가 스크롤 잠금으로 html 에 overflow:hidden 을 걸어 두어도 인쇄 때는 풀어
+     마지막 페이지·하단이 잘리지 않게 한다 */
+  html, body{background:#fff !important; height:auto !important; min-height:0 !important; max-height:none !important; overflow:visible !important}
   body > *{display:none !important}
-  #printOverlay{display:block !important; position:static !important; inset:auto !important; background:none !important; z-index:auto !important}
+  #printOverlay{display:block !important; position:static !important; inset:auto !important; width:auto !important; height:auto !important; max-height:none !important; overflow:visible !important; background:none !important; z-index:auto !important; padding:0 !important; margin:0 !important}
   .print-toolbar{display:none !important}
-  .print-scroll{display:block !important; overflow:visible !important; padding:0 !important}
+  .print-scroll{display:block !important; width:auto !important; height:auto !important; max-height:none !important; overflow:visible !important; padding:0 !important; margin:0 !important}
   .print-sheet{
-    width:auto !important; max-width:none !important; min-height:0 !important;
+    width:100% !important; max-width:100% !important; min-height:0 !important; height:auto !important;
     box-shadow:none !important; border-radius:0 !important; padding:0 !important; margin:0 !important;
-    font-size:11px !important;
+    font-size:10.4px !important; line-height:1.4 !important; overflow:visible !important;
   }
-  .ps-foot{margin-top:10px}
+  /* 어떤 요소도 A4 인쇄 폭(190mm)을 넘지 않게 */
+  .print-sheet, .print-sheet *{max-width:100% !important; box-sizing:border-box !important}
+  .print-sheet img{max-width:100% !important; height:auto !important}
+  .print-sheet .ps-logo{height:40px !important; width:auto !important}
+  .print-sheet .ps-title h1{font-size:22px !important}
+  .print-sheet .ps-info{margin:7px 0 8px !important}
+  .print-sheet .ps-sec{margin-top:7px !important}
+  .print-sheet .ps-table td{padding:4px 5px !important; font-size:10px !important}
+  .print-sheet .ps-opt{padding:3px 2px !important; font-size:9.8px !important}
+  .print-sheet .ps-opt b{font-size:9.8px !important}
+  .print-sheet .ps-opt em{font-size:8.3px !important; line-height:1.28 !important}
+  .print-sheet .ps-color{padding:3px 6px !important; font-size:9.8px !important}
+  .print-sheet .ps-bottom{margin-top:8px !important}
+  .print-sheet .ps-foot{margin-top:8px !important}
+  /* 페이지 경계에서 행·박스가 반으로 잘리지 않게 */
+  .ps-head, .ps-info, .ps-conf, .ps-table tr, .ps-opt, .ps-color,
+  .ps-bottom, .ps-total, .ps-memo, .ps-interim, .ps-bank, .ps-foot, .ps-regdoc{
+    break-inside:avoid !important; page-break-inside:avoid !important;
+  }
+  .ps-sec h2{break-after:avoid !important; page-break-after:avoid !important}
+  .ps-opt-grid{break-inside:auto !important}
+  .ps-table thead{display:table-header-group}
   *{-webkit-print-color-adjust:exact !important; print-color-adjust:exact !important}
 }
 /* ── 백엔드 연결 안내 (GitHub Pages 정적 버전) ── */
@@ -798,6 +851,15 @@ a.btn{text-decoration:none}
         <p class="foot-note" id="floorNote"></p>
       </section>
 
+      <!-- 색상 선택 (시트·천장·커튼·도어스커프·바디킷·고정식 사이드스텝) -->
+      <section class="card step" id="stepColors">
+        <header class="step-head">
+          <h2 class="step-title">색상 선택</h2>
+        </header>
+        <p class="step-hint">선택한 색상은 견적서·계약서에 표시됩니다. 고르지 않은 항목은 표시하지 않으며, 선택한 버튼을 한 번 더 누르면 해제됩니다.</p>
+        <div class="color-grid" id="colorPickGrid"></div>
+      </section>
+
       <!-- STEP 4 고객·계약 정보 -->
       <section class="card step" id="step4">
         <header class="step-head">
@@ -894,6 +956,7 @@ a.btn{text-decoration:none}
         </div>
         <div class="sum-actions">
           <button type="button" class="btn btn-fill" id="btnPrintPreview">A4 견적서 미리보기 · 인쇄/PDF</button>
+          <button type="button" class="btn btn-fill" id="btnKiaOrder">기아 발주용 복사</button>
           <button type="button" class="btn btn-fill" id="btnHold">보관하기</button>
           <button type="button" class="btn btn-key" id="btnConfirm">계약금 입금 완료</button>
           <button type="button" class="btn btn-ghost btn-sm" id="btnReset">처음부터 다시</button>
@@ -1023,6 +1086,21 @@ a.btn{text-decoration:none}
   </div>
 </div>
 
+<!-- 발주용 복사 (기아·도요타 영업사원에게 넘길 순정 차량 출고 정보) -->
+<div class="overlay" id="orderOverlay" hidden>
+  <div class="sheet sheet-wide" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
+    <h2 id="orderTitle">기아 발주용 차량 출고 요청</h2>
+    <p class="sheet-sub" id="orderSub">기아 영업사원에게 전달할 순정 차량 출고 정보입니다. 아리온 특장 옵션·금액은 빠져 있습니다. 아래 내용을 복사해 붙여넣어 보내세요.</p>
+    <textarea class="order-text" id="orderText" rows="16" spellcheck="false" aria-label="발주용 텍스트"></textarea>
+    <p class="order-msg" id="orderMsg" role="status" hidden></p>
+    <div class="sheet-actions">
+      <button type="button" class="btn btn-key" id="orderCopy">클립보드 복사</button>
+      <button type="button" class="btn btn-fill" id="orderPrint">발주서 인쇄</button>
+      <button type="button" class="btn btn-ghost" id="orderClose">닫기</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1069,10 +1147,22 @@ a.btn{text-decoration:none}
     { id:'sidestep_fix', cat:'외장·바디킷', name:'고정형 사이드스텝', spec:'승하차 보조 고정형 발판', price:770000 },
     { id:'bodykit', cat:'외장·바디킷', name:'풀 바디킷 (GSC)', spec:'프런트 + 리어 바디킷 · 듀얼 머플러팁 (시에나 전용 아리온 바디킷은 별도 단가)', price:990000 },
     { id:'grill', cat:'외장·바디킷', name:'패션·세로 그릴 (KC 상하포함)', spec:'전면 상단·하단 크롬/블랙 세로 그릴', price:660000 },
+    { id:'taillight', cat:'외장·바디킷', name:'후미등', spec:'리어 후미등 교체 시공 · 부가세 포함', price:650000 },
 
     { id:'battery', cat:'전기·구조변경', name:'인산철 벽면 배터리 230A', spec:'주행 충전기 + 인버터 포함 차박용 대용량 전기 시스템', price:2950000 },
     { id:'structure', cat:'전기·구조변경', name:'합법 구조변경 (튜닝승인)', spec:'한국교통안전공단 사이버검사소 튜닝승인·검사 대행', price:440000 }
   ];
+
+  /* ── 색상 선택 6종 — 기본 미선택(빈 값). 고른 항목만 견적서·인쇄·저장에 표시된다 ── */
+  var COLOR_GROUPS = [
+    { key:'seat',      short:'시트',         label:'시트 색상',            opts:['블랙','네이비화이트','오렌지'], etc:true, dots:{'블랙':'#15161A','네이비화이트':'#2C3E63','오렌지':'#E8730C'} },
+    { key:'ceiling',   short:'천장',         label:'천장 색상',            opts:['블랙','바닐라'], dots:{'블랙':'#15161A','바닐라':'#EFE3C2'} },
+    { key:'curtain',   short:'커튼',         label:'커튼 색상',            opts:['블랙','바닐라'], dots:{'블랙':'#15161A','바닐라':'#EFE3C2'} },
+    { key:'doorscuff', short:'도어스커프',   label:'도어스커프 색상',      opts:['블랙','실버'],   dots:{'블랙':'#15161A','실버':'#C9CDD2'} },
+    { key:'bodykit',   short:'바디킷',       label:'바디킷 색상',          opts:['블랙','화이트'], dots:{'블랙':'#15161A','화이트':'#F4F4F2'} },
+    { key:'sidestep',  short:'고정식 사이드스텝', label:'고정식 사이드스텝 색상', opts:['블랙','화이트'], dots:{'블랙':'#15161A','화이트':'#F4F4F2'} }
+  ];
+  var EMPTY_COLORS = { seat:'', seatEtc:'', ceiling:'', curtain:'', doorscuff:'', bodykit:'', sidestep:'' };
 
   /* 화면에는 차량·옵션 사진을 쓰지 않는다 — 텍스트·스펙·가격 중심 카드 */
 
@@ -1292,6 +1382,20 @@ a.btn{text-decoration:none}
     });
   })();
 
+  /* 색상 선택 — 기본 미선택. 저장된 값이 있으면 복원한다 */
+  (function(){
+    var picked = lsGet('colors', null);
+    var normalized = { seat:'', seatEtc:'', ceiling:'', curtain:'', doorscuff:'', bodykit:'', sidestep:'' };
+    if(picked && typeof picked === 'object'){
+      COLOR_GROUPS.forEach(function(g){
+        var v = typeof picked[g.key] === 'string' ? picked[g.key] : '';
+        if(g.opts.indexOf(v) !== -1 || (g.etc && v === '기타')) normalized[g.key] = v;
+      });
+      if(typeof picked.seatEtc === 'string') normalized.seatEtc = picked.seatEtc;
+    }
+    state.colors = normalized;
+  })();
+
   var ui = { cat: ssGet('aqd.cat', 'all'), tab: 'quote', filter: 'all' };
   var contractCache = [];
   var lastRecord = null;
@@ -1414,6 +1518,7 @@ a.btn{text-decoration:none}
     if(v.color) trimBits.push(v.color);
     if(v.interior) trimBits.push('내장 ' + v.interior);
 
+    var smsColors = colorsFromRecord(rec);
     var lines = [
       '[아리온모터스 계약 안내]',
       '고객명: ' + (String(rec.customer || '').trim() || '-'),
@@ -1424,6 +1529,7 @@ a.btn{text-decoration:none}
       '총액: ' + fmtWon(t.total),
       '상태: ' + (hold ? '보관' : '계약 완료')
     ];
+    if(smsColors.length) lines.splice(6, 0, '색상: ' + colorsTextOf(smsColors));
     if(rec.vehreg) lines.push('차량번호: ' + rec.vehreg);
     lines.push('중도금: ' + fmtWon(t.interim || 0) + ' (차량 출고 시)');
     lines.push(INTERIM_NOTICE);
@@ -2184,6 +2290,8 @@ a.btn{text-decoration:none}
     }
     rows += '<div><dt>추가 옵션 <span style="color:var(--quiet);font-size:12px">' + c.opts.length + '개' + (c.freeOpts.length ? ' · 서비스 ' + c.freeOpts.length + '개 0원' : '') + '</span></dt><dd>' + (c.optTotal ? '+' + fmtMan(c.optTotal) : '0원') + '</dd></div>';
     if(c.discount > 0) rows += '<div class="is-minus"><dt>할인 · 서비스 조정</dt><dd>−' + fmtMan(c.discount) + '</dd></div>';
+    var pickedColorsTxt = colorsTextOf(selectedColors());
+    if(pickedColorsTxt) rows += '<div class="is-colors"><dt>색상</dt><dd>' + esc(pickedColorsTxt) + '</dd></div>';
     $('sumRows').innerHTML = rows;
 
     var freeBox = $('sumFree');
@@ -2213,6 +2321,7 @@ a.btn{text-decoration:none}
     renderSourcePanels();
     renderPackages();
     renderOptions();
+    renderColorPicks();
     renderSummary();
     syncDocKindLabels();
   }
@@ -2224,6 +2333,8 @@ a.btn{text-decoration:none}
     if(bp) bp.textContent = 'A4 ' + kind + ' 미리보기 · 인쇄/PDF';
     var bar = $('barPrint');
     if(bar) bar.textContent = kind;
+    var ob = $('btnKiaOrder');
+    if(ob) ob.textContent = (state.source === 'sienna_new') ? '도요타 발주용 복사' : '기아 발주용 복사';
   }
 
   /* ======================================================================
@@ -2321,6 +2432,166 @@ a.btn{text-decoration:none}
   }
 
   /* ======================================================================
+     색상 선택 도우미 — 화면·미리보기·A4 인쇄·저장 데이터 공통
+     ====================================================================== */
+  var COLORS_MEMO_TAG = '[색상] ';
+  function colorValueOf(key){
+    var v = (state.colors && state.colors[key]) || '';
+    if(key === 'seat' && v === '기타') return String(state.colors.seatEtc || '').trim() || '기타';
+    return v;
+  }
+  function selectedColors(){
+    var out = [];
+    COLOR_GROUPS.forEach(function(g){
+      var v = colorValueOf(g.key);
+      if(v) out.push({ key:g.key, label:g.label, value:v });
+    });
+    return out;
+  }
+  function colorsTextOf(list){
+    return (list || []).map(function(c){ return (c.label || '') + ' ' + (c.value || ''); }).join(' · ');
+  }
+  function colorsMemoLine(){
+    var s = selectedColors().map(function(c){
+      var g = null;
+      COLOR_GROUPS.forEach(function(x){ if(x.key === c.key) g = x; });
+      return (g ? g.short : c.label) + ': ' + c.value;
+    }).join(' · ');
+    return s ? COLORS_MEMO_TAG + s : '';
+  }
+  function memoWithColors(){
+    var base = (state.memo || '').trim();
+    var line = colorsMemoLine();
+    if(!line) return base;
+    return base ? (base + '\n' + line) : line;
+  }
+  function colorsPayload(){
+    var c = state.colors || {};
+    var out = { seat: c.seat || '', seat_etc: '', ceiling: c.ceiling || '', curtain: c.curtain || '', doorscuff: c.doorscuff || '', bodykit: c.bodykit || '', sidestep: c.sidestep || '' };
+    if(c.seat === '기타') out.seat_etc = String(c.seatEtc || '').trim();
+    return out;
+  }
+  function parseColorsFromMemo(memo){
+    var out = { seat:'', seatEtc:'', ceiling:'', curtain:'', doorscuff:'', bodykit:'', sidestep:'' };
+    var lines = String(memo || '').split(/\r?\n/);
+    for(var i = 0; i < lines.length; i++){
+      var ln = lines[i].trim();
+      if(ln.indexOf(COLORS_MEMO_TAG) !== 0) continue;
+      ln.slice(COLORS_MEMO_TAG.length).split('·').forEach(function(part){
+        part = part.trim();
+        if(!part) return;
+        var p = part.split(':');
+        if(p.length < 2) return;
+        var k = p.shift().trim();
+        var v = p.join(':').trim();
+        if(!k || !v) return;
+        COLOR_GROUPS.forEach(function(g){
+          if(g.short !== k) return;
+          if(g.key === 'seat'){
+            if(g.opts.indexOf(v) !== -1){ out.seat = v; out.seatEtc = ''; }
+            else if(v === '기타'){ out.seat = '기타'; out.seatEtc = ''; }
+            else { out.seat = '기타'; out.seatEtc = v; }
+          } else if(g.opts.indexOf(v) !== -1){
+            out[g.key] = v;
+          }
+        });
+      });
+    }
+    return out;
+  }
+  function stripColorsMemo(memo){
+    return String(memo || '').split(/\r?\n/).filter(function(ln){
+      return ln.trim().indexOf(COLORS_MEMO_TAG) !== 0;
+    }).join('\n').replace(/\s+$/, '');
+  }
+  function colorsFromRecordRaw(rec){
+    var out = { seat:'', seatEtc:'', ceiling:'', curtain:'', doorscuff:'', bodykit:'', sidestep:'' };
+    var c = rec && rec.colors;
+    if(c && typeof c === 'object'){
+      COLOR_GROUPS.forEach(function(g){
+        if(g.key === 'seat'){
+          var sv = String(c.seat || '');
+          if(g.opts.indexOf(sv) !== -1){ out.seat = sv; out.seatEtc = ''; }
+          else if(sv === '기타'){ out.seat = '기타'; out.seatEtc = String(c.seat_etc || c.seatEtc || ''); }
+          else if(sv){ out.seat = '기타'; out.seatEtc = sv; }
+        } else {
+          var v = String(c[g.key] || '');
+          if(g.opts.indexOf(v) !== -1) out[g.key] = v;
+        }
+      });
+      return out;
+    }
+    var parsed = parseColorsFromMemo(rec && rec.memo);
+    COLOR_GROUPS.forEach(function(g){ out[g.key] = parsed[g.key] || ''; });
+    out.seatEtc = parsed.seatEtc || '';
+    return out;
+  }
+  function colorsFromRecord(rec){
+    var raw = colorsFromRecordRaw(rec);
+    var out = [];
+    COLOR_GROUPS.forEach(function(g){
+      var v = raw[g.key];
+      if(v === '기타') v = String(raw.seatEtc || '').trim() || '기타';
+      if(v) out.push({ key:g.key, label:g.label, value:v });
+    });
+    return out;
+  }
+  function resetColorsState(){
+    state.colors = { seat:'', seatEtc:'', ceiling:'', curtain:'', doorscuff:'', bodykit:'', sidestep:'' };
+    lsSet('colors', state.colors);
+  }
+  function renderColorPicks(){
+    var box = $('colorPickGrid');
+    if(!box) return;
+    if(!box.getAttribute('data-built')){
+      box.innerHTML = COLOR_GROUPS.map(function(g){
+        var dots = g.dots || {};
+        var chips = g.opts.map(function(o){
+          return '<button type="button" class="color-chip" data-color-key="' + esc(g.key) + '" data-color-val="' + esc(o) + '" aria-pressed="false"><span class="swatch-dot" style="background:' + esc(dots[o] || '#CCCCCC') + '"></span>' + esc(o) + '</button>';
+        }).join('');
+        if(g.etc){
+          chips += '<button type="button" class="color-chip" data-color-key="' + esc(g.key) + '" data-color-val="기타" aria-pressed="false">기타</button>' +
+            '<input type="text" class="color-etc" id="seatColorEtc" maxlength="24" placeholder="시트 색상 직접 입력 (예: 토프)" aria-label="시트 색상 기타 직접 입력" hidden>';
+        }
+        return '<div class="color-row"><span class="color-label">' + esc(g.label) + '</span><span class="color-chips" role="group" aria-label="' + esc(g.label) + '">' + chips + '</span></div>';
+      }).join('');
+      box.setAttribute('data-built', '1');
+      box.addEventListener('click', function(e){
+        var b = e.target.closest ? e.target.closest('.color-chip') : null;
+        if(!b) return;
+        var k = b.getAttribute('data-color-key');
+        var v = b.getAttribute('data-color-val');
+        state.colors[k] = (state.colors[k] === v) ? '' : v;
+        if(k === 'seat' && state.colors.seat !== '기타') state.colors.seatEtc = '';
+        lsSet('colors', state.colors);
+        renderColorPicks();
+        if(k === 'seat' && state.colors.seat === '기타'){
+          var et = $('seatColorEtc');
+          if(et){ try{ et.focus(); }catch(err){} }
+        }
+      });
+      var etcInp = $('seatColorEtc');
+      if(etcInp){
+        etcInp.addEventListener('input', function(e){
+          state.colors.seatEtc = e.target.value;
+          lsSet('colors', state.colors);
+        });
+      }
+    }
+    var chips = box.querySelectorAll('.color-chip');
+    Array.prototype.forEach.call(chips, function(b){
+      var on = state.colors[b.getAttribute('data-color-key')] === b.getAttribute('data-color-val');
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var etc = $('seatColorEtc');
+    if(etc){
+      var show = (state.colors.seat === '기타');
+      etc.hidden = !show;
+      if(etc.value !== (state.colors.seatEtc || '')) etc.value = state.colors.seatEtc || '';
+    }
+  }
+
+  /* ======================================================================
      저장 페이로드 / 계약 문서(인쇄용)
      ====================================================================== */
   function buildPayload(){
@@ -2336,7 +2607,8 @@ a.btn{text-decoration:none}
       customer_rrn: (state.rrn || '').trim(),
       reg_doc: state.regDoc ? { name: state.regDoc.name || '자동차등록증.jpg', mime: state.regDoc.mime || 'image/jpeg', keep: !!state.regDoc.existing } : null,
       reg_doc_data: (state.regDoc && !state.regDoc.existing && state.regDoc.dataUrl) ? state.regDoc.dataUrl : '',
-      memo: (state.memo || '').trim(),
+      memo: memoWithColors(),
+      colors: colorsPayload(),
       source: state.source,
       source_label: vi.short,
       vehicle: {
@@ -2364,7 +2636,7 @@ a.btn{text-decoration:none}
         subtotal: c.subtotal, discount: c.discount, total: c.total,
         deposit: c.deposit, interim: c.interim, balance: c.balance
       },
-      workorder: { memo: (state.memo || '').trim() }
+      workorder: { memo: memoWithColors() }
     };
   }
 
@@ -2382,6 +2654,7 @@ a.btn{text-decoration:none}
       rrn: (state.rrn || '').trim(),
       regDoc: state.regDoc ? { has: true, name: state.regDoc.name || '자동차등록증.jpg', size: state.regDoc.size || 0, recordId: state.regDoc.recordId || state.recordId || '', dataUrl: state.regDoc.dataUrl || null } : null,
       memo: (state.memo || '').trim(),
+      colors: selectedColors(),
       vehicleLabel: vi.label,
       vehicleSourceLabel: vi.short,
       vehicleLines: vi.lines || [],
@@ -2415,7 +2688,8 @@ a.btn{text-decoration:none}
       vehreg: rec.vehreg || '',
       rrn: rec.customer_rrn || '',
       regDoc: rec.reg_doc ? { has: true, name: rec.reg_doc.name || '자동차등록증.jpg', size: rec.reg_doc.size || 0, recordId: rec.id || '', dataUrl: (state.recordId === rec.id && state.regDoc && state.regDoc.dataUrl) ? state.regDoc.dataUrl : null } : null,
-      memo: rec.memo || '',
+      memo: stripColorsMemo(rec.memo || ''),
+      colors: colorsFromRecord(rec),
       vehicleLabel: v.label || '',
       vehicleSourceLabel: v.short || '',
       vehicleLines: lines,
@@ -2487,6 +2761,16 @@ a.btn{text-decoration:none}
       optHTML = '<p class="ps-none">선택한 추가 옵션이 없습니다.</p>';
     }
 
+    var colorPicks = doc.colors || [];
+    var colorHTML = '';
+    if(colorPicks.length){
+      colorHTML = '<section class="ps-sec ps-colors-sec"><h2>색상 선택</h2><div class="ps-colors">' +
+        colorPicks.map(function(c){
+          return '<div class="ps-color"><span>' + esc(c.label) + '</span><b>' + esc(c.value) + '</b></div>';
+        }).join('') +
+        '</div></section>';
+    }
+
     var totalHTML = '';
     totalHTML += '<div><span>소계</span><b>' + fmtWon(doc.subtotal) + '</b></div>';
     if(doc.discount > 0) totalHTML += '<div><span>할인 · 서비스 조정</span><b>−' + fmtWon(doc.discount) + '</b></div>';
@@ -2536,6 +2820,7 @@ a.btn{text-decoration:none}
       '<section class="ps-sec">' +
         '<h2>추가 옵션 (' + opts.length + '개' + (svcCount ? ' · 서비스 ' + svcCount + '개 (0원)' : '') + ')</h2>' + optHTML +
       '</section>' +
+      colorHTML +
       '<div class="ps-bottom">' +
         '<section class="ps-memo"><h2>특약 · 작업 메모</h2><p>' + esc(doc.memo || '—') + '</p></section>' +
         '<section class="ps-total">' + totalHTML + '</section>' +
@@ -2557,10 +2842,151 @@ a.btn{text-decoration:none}
   }
 
   /* ======================================================================
+     발주용 복사 — 기아(도요타) 영업사원에게 넘길 순정 차량 출고 정보만
+     (아리온 특장 옵션·특장 금액·할인·계약금·중도금·잔금·색상 지정은 뺀다)
+     ====================================================================== */
+  function orderBrandName(){ return state.source === 'sienna_new' ? '도요타' : '기아'; }
+  function orderDocTitle(){ return orderBrandName() + ' 차량 출고 요청'; }
+
+  function buildOrderText(){
+    var kv = kiaVehicleCalc();
+    var isSienna = state.source === 'sienna_new';
+    var L = [];
+    L.push('[' + orderBrandName() + ' 차량 출고 요청] 아리온모터스');
+    L.push('');
+    if(isSienna){
+      var st = getSiennaTrim(state.siennaTrim);
+      var ex = getSiennaExt(state.siennaExt);
+      var it = getSiennaInt(state.siennaInt);
+      var stPrice = st ? st.price : 0;
+      L.push('■ 차량 정보');
+      L.push('- 차종: 도요타 시에나 HEV 2.5 하이브리드');
+      L.push('- 연식: 2026년형');
+      L.push('- 승차정원: 7인승');
+      L.push('- 파워트레인: ' + SIENNA.powertrain);
+      L.push('- 트림: ' + (st ? st.name + ' (' + fmtWon(stPrice) + ')' : '미선택'));
+      L.push('- 외장 색상: ' + (ex ? ex.name : '미선택'));
+      L.push('- 내장 색상: ' + (it ? it.name + ' (' + it.code + ')' : '미선택'));
+      L.push('');
+      L.push('■ 순정 선택 옵션');
+      L.push('없음');
+      L.push('');
+      L.push('■ 차량 출고가');
+      L.push('- 차량 기본가: ' + fmtWon(stPrice));
+      L.push('- 순정 옵션 합계: 0원');
+      L.push('- 차량 출고가: ' + fmtWon(stPrice));
+    } else {
+      var tr = kv.trim, en = kv.engine, col = kv.color;
+      var trimPrice = tr.price;
+      var engPrice = en ? en.price : 0;
+      var colPrice = col ? col.price : 0;
+      var basePrice = trimPrice + engPrice + colPrice;
+      L.push('■ 차량 정보');
+      L.push('- 차종: 기아 더 2027 카니발 9인승');
+      L.push('- 연식: 2027년형');
+      L.push('- 승차정원: 9인승');
+      L.push('- 파워트레인: ' + (en ? en.name : '미선택'));
+      L.push('- 트림: ' + tr.name + ' (' + fmtWon(trimPrice) + ')');
+      L.push('- 외장 색상: ' + (col ? col.name + ' (' + col.code + ')' + (col.price ? ' +' + fmtWon(col.price) : '') : '미선택'));
+      if(state.interior) L.push('- 내장 색상: ' + state.interior);
+      L.push('');
+      L.push('■ 순정 선택 옵션');
+      if(kv.opts.length){
+        kv.opts.forEach(function(o){ L.push('- ' + o.name + ': ' + fmtWon(kiaOptPrice(o))); });
+        L.push('- 순정 옵션 합계: ' + fmtWon(kv.optTotal));
+      } else {
+        L.push('없음');
+      }
+      L.push('');
+      L.push('■ 차량 출고가');
+      L.push('- 차량 기본가: ' + fmtWon(basePrice));
+      L.push('  · 트림 ' + tr.name + ': ' + fmtWon(trimPrice));
+      if(en) L.push('  · 파워트레인 ' + en.name + ': +' + fmtWon(engPrice));
+      if(col && colPrice) L.push('  · 외장색 ' + col.name + ': +' + fmtWon(colPrice));
+      L.push('- 순정 옵션 합계: ' + fmtWon(kv.optTotal));
+      L.push('- 차량 출고가: ' + fmtWon(basePrice + kv.optTotal));
+      L.push('- 출고 탁송비: ' + fmtWon(KIA_DELIVERY_FEE) + ' (별도)');
+    }
+    var custLine = [];
+    if((state.customer || '').trim()) custLine.push('- 고객명: ' + state.customer.trim());
+    if((state.phone || '').trim()) custLine.push('- 연락처: ' + state.phone.trim());
+    if(custLine.length){
+      L.push('');
+      L.push('■ 고객 정보');
+      custLine.forEach(function(s){ L.push(s); });
+    }
+    var reqLine = [];
+    if((state.vehreg || '').trim()) reqLine.push('- 차량번호 · 출고 예정: ' + state.vehreg.trim());
+    if((state.memo || '').trim()) reqLine.push('- 요청 메모: ' + state.memo.trim());
+    if(reqLine.length){
+      L.push('');
+      L.push('■ 출고 · 탁송 요청');
+      reqLine.forEach(function(s){ L.push(s); });
+    }
+    return L.join('\n');
+  }
+
+  function openOrder(){
+    if(!state.source){ toast('원차량을 먼저 선택해 주세요.'); return; }
+    if(state.source === 'carnival_owned' || state.source === 'sienna_owned'){
+      toast('신차(카니발 신차 · 시에나 신차)를 선택해야 발주용 텍스트를 만들 수 있습니다.'); return;
+    }
+    if(state.source === 'carnival_new' && !kiaVehicleCalc().chosen){ toast('트림을 먼저 선택해 주세요.'); return; }
+    if(state.source === 'sienna_new' && !state.siennaTrim){ toast('트림을 먼저 선택해 주세요.'); return; }
+    $('orderTitle').textContent = orderDocTitle();
+    $('orderSub').textContent = (state.source === 'sienna_new' ? '도요타 영업사원' : '기아 영업사원') + '에게 전달할 순정 차량 출고 정보입니다. 아리온 특장 옵션·금액은 빠져 있습니다. 아래 내용을 복사해 붙여넣어 보내세요.';
+    $('orderText').value = buildOrderText();
+    $('orderMsg').hidden = true; $('orderMsg').textContent = '';
+    openOverlay($('orderOverlay'));
+  }
+
+  function copyOrderText(){
+    var ta = $('orderText');
+    var txt = ta ? ta.value : '';
+    if(!txt){ toast('복사할 내용이 없습니다.'); return; }
+    function finish(ok){
+      var m = $('orderMsg');
+      m.hidden = false;
+      m.className = 'order-msg ' + (ok ? 'is-ok' : 'is-err');
+      m.textContent = ok ? (orderBrandName() + ' 영업사원에게 보낼 발주용 텍스트를 클립보드에 복사했습니다. 채팅·문자에 붙여넣어 보내세요.')
+                         : '복사하지 못했습니다. 아래 텍스트를 직접 골라 복사해 주세요.';
+    }
+    function execFallback(){
+      var ok = false;
+      try{ ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length); }catch(e){}
+      try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+      return ok;
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ finish(true); }).catch(function(){ finish(execFallback()); });
+    } else {
+      finish(execFallback());
+    }
+  }
+
+  /* 발주서 A4 인쇄 — 인쇄용 시트(#printSheet)에 발주 텍스트를 담아 window.print() */
+  var orderPrintArmed = false;
+  function printOrderSheet(){
+    var txt = $('orderText').value || '';
+    if(!txt){ toast('인쇄할 내용이 없습니다.'); return; }
+    orderPrintArmed = true;
+    var prev = document.title;
+    document.title = orderDocTitle() + '_' + ((state.customer || '').trim() || '고객');
+    $('printSheet').innerHTML =
+      '<header class="ps-head"><div class="ps-title" style="text-align:left">' +
+        '<h1 style="font-size:22px; letter-spacing:0; padding-left:0">' + esc(orderDocTitle()) + '</h1>' +
+        '<p>아리온모터스 · ' + esc(fmtDateKR(todayISO())) + '</p>' +
+      '</div></header>' +
+      '<pre class="ps-order-text">' + esc(txt) + '</pre>';
+    try{ window.print(); }catch(e){}
+    setTimeout(function(){ document.title = prev; orderPrintArmed = false; }, 1500);
+  }
+
+  /* ======================================================================
      오버레이 열기/닫기
      ====================================================================== */
   function syncScrollLock(){
-    var anyOpen = ['confirmOverlay','holdOverlay','promoteOverlay','resultOverlay','printOverlay'].some(function(id){ return !$(id).hidden; });
+    var anyOpen = ['confirmOverlay','holdOverlay','promoteOverlay','resultOverlay','orderOverlay','printOverlay'].some(function(id){ return !$(id).hidden; });
     document.documentElement.style.overflow = anyOpen ? 'hidden' : '';
   }
   function openOverlay(el){ el.hidden = false; syncScrollLock(); el.scrollTop = 0; }
@@ -2600,7 +3026,13 @@ a.btn{text-decoration:none}
     try{ window.print(); }catch(e){}
     setTimeout(function(){ document.title = prev; }, 1500);
   }
+  /* 미리보기 창을 열지 않고 브라우저 인쇄(Ctrl+P)해도 지금 작성 중인 견적이 A4로 나오게 */
+  window.addEventListener('beforeprint', function(){
+    if(orderPrintArmed) return;
+    if($('printOverlay') && $('printOverlay').hidden && $('printSheet')) renderPrintSheet(docFromState());
+  });
   window.addEventListener('afterprint', function(){
+    orderPrintArmed = false;
     document.title = '아리온 견적 데스크 — 사진 견적서 · 계약금 입금 확인';
   });
 
@@ -2633,6 +3065,7 @@ a.btn{text-decoration:none}
     var rows = '';
     rows += '<div><dt>고객명</dt><dd>' + esc(state.customer.trim()) + (state.phone.trim() ? ' · ' + esc(state.phone.trim()) : '') + '</dd></div>';
     rows += '<div><dt>차량</dt><dd>' + esc(vi.short) + ' · ' + esc(c.t ? c.t.name : '미선택') + '</dd></div>';
+    if(selectedColors().length) rows += '<div><dt>색상</dt><dd>' + esc(colorsTextOf(selectedColors())) + '</dd></div>';
     if(c.delivery > 0) rows += '<div><dt>기아 출고 탁송비</dt><dd>' + fmtWon(c.delivery) + '</dd></div>';
     if(c.freeOpts.length) rows += '<div><dt>서비스 옵션</dt><dd>' + c.freeOpts.length + '개 · 서비스 (0원)</dd></div>';
     rows += '<div><dt>계약금</dt><dd>' + fmtWon(c.deposit) + '</dd></div>';
@@ -2688,6 +3121,7 @@ a.btn{text-decoration:none}
     var rows = '';
     rows += '<div><dt>고객명</dt><dd>' + esc(state.customer.trim()) + (state.phone.trim() ? ' · ' + esc(state.phone.trim()) : '') + '</dd></div>';
     rows += '<div><dt>차량</dt><dd>' + esc(vi.short) + ' · ' + esc(c.t ? c.t.name : '미선택') + '</dd></div>';
+    if(selectedColors().length) rows += '<div><dt>색상</dt><dd>' + esc(colorsTextOf(selectedColors())) + '</dd></div>';
     if(c.freeOpts.length) rows += '<div><dt>서비스 옵션</dt><dd>' + c.freeOpts.length + '개 · 서비스 (0원)</dd></div>';
     rows += '<div><dt>계약금</dt><dd>' + fmtWon(c.deposit) + '</dd></div>';
     rows += '<div><dt>중도금 (차량 출고 시)</dt><dd>' + fmtWon(c.interim) + '</dd></div>';
@@ -2852,7 +3286,9 @@ a.btn{text-decoration:none}
     if(svcOpts.length){
       html += '<div class="wo-row"><span class="wo-k">서비스 0원</span><span class="wo-v">' + esc(svcOpts.map(function(o){ return o.name; }).join(' · ')) + ' <span style="font-weight:500;color:var(--quiet)">→ 금액 미포함</span></span></div>';
     }
-    html += '<div class="wo-row"><span class="wo-k">작업 메모</span><span class="wo-v" style="white-space:pre-wrap;font-weight:500">' + esc(rec.memo || '—') + '</span></div>';
+    var woColors = colorsFromRecord(rec);
+    if(woColors.length) html += '<div class="wo-row"><span class="wo-k">색상</span><span class="wo-v">' + esc(colorsTextOf(woColors)) + '</span></div>';
+    html += '<div class="wo-row"><span class="wo-k">작업 메모</span><span class="wo-v" style="white-space:pre-wrap;font-weight:500">' + esc(stripColorsMemo(rec.memo) || '—') + '</span></div>';
     html += '<div class="wo-money"><span>합계 <b>' + fmtWon(rec.totals.total) + '</b></span>' + (rec.totals.delivery > 0 ? '<span>기아 출고 탁송비 <b>' + fmtWon(rec.totals.delivery) + '</b></span>' : '') + '<span>계약금 <b>' + fmtWon(rec.totals.deposit) + '</b></span><span>중도금 <b>' + fmtWon(rec.totals.interim || 0) + '</b></span><span>잔금 <b>' + fmtWon(rec.totals.balance) + '</b></span></div>';
     $('woPreview').innerHTML = html;
     $('resultWoHead').textContent = hold ? '보관 견적 요약' : '작업지시서 미리보기';
@@ -2919,6 +3355,7 @@ a.btn{text-decoration:none}
             return o.service ? '<span class="svc-mark">[서비스]</span> ' + esc(o.name) + ' <span class="svc-zero">(0원)</span>' : esc(o.name);
           }).join(' · ')
         : '추가 옵션: 없음';
+      var listColors = colorsFromRecord(rec);
       var st = driveStateOf(rec);
       var driveLine = '<div class="cc-drive">' +
         '<span><b>드라이브</b> ' + esc(driveDirOf(rec) || '—') + ' / ' + esc(driveFileNameOf(rec)) + '</span>' +
@@ -2948,6 +3385,7 @@ a.btn{text-decoration:none}
         '</div>' +
         '<p class="cc-vehicle">' + esc(rec.vehicle.label) + ' · ' + esc(rec.package.name) + '</p>' +
         '<p class="cc-opts">' + optLine + '</p>' +
+        (listColors.length ? '<p class="cc-opts">색상: ' + esc(colorsTextOf(listColors)) + '</p>' : '') +
         '<div class="cc-figures"><span>계약금 <b>' + fmtWon(rec.totals.deposit) + '</b></span><span>중도금 <b>' + fmtWon(rec.totals.interim || 0) + '</b></span><span>잔금 <b>' + fmtWon(rec.totals.balance) + '</b></span>' +
           (rec.vehreg ? '<span>차량번호 <b>' + esc(rec.vehreg) + '</b></span>' : '') +
           (rec.customer_rrn ? '<span>주민등록번호 <b>입력됨</b></span>' : '') +
@@ -2996,7 +3434,9 @@ a.btn{text-decoration:none}
     state.email = rec.email || '';
     state.vehreg = rec.vehreg || '';
     state.rrn = rec.customer_rrn || '';
-    state.memo = rec.memo || '';
+    state.memo = stripColorsMemo(rec.memo || '');
+    state.colors = colorsFromRecordRaw(rec);
+    lsSet('colors', state.colors);
     state.deposit = (rec.totals && rec.totals.deposit) || 0;
     state.interim = (rec.totals && rec.totals.interim) || 0;
     state.interimManual = !!(rec.totals && rec.totals.interim !== undefined && rec.totals.interim !== null);
@@ -3285,6 +3725,11 @@ a.btn{text-decoration:none}
      ====================================================================== */
   $('btnPrintPreview').addEventListener('click', function(){ openPrint(docFromState()); });
   $('barPrint').addEventListener('click', function(){ openPrint(docFromState()); });
+  $('btnKiaOrder').addEventListener('click', openOrder);
+  $('orderCopy').addEventListener('click', copyOrderText);
+  $('orderPrint').addEventListener('click', printOrderSheet);
+  $('orderClose').addEventListener('click', function(){ closeOverlay($('orderOverlay')); });
+  $('orderOverlay').addEventListener('click', function(e){ if(e.target === $('orderOverlay')) closeOverlay($('orderOverlay')); });
   $('btnConfirm').addEventListener('click', openConfirm);
   $('barConfirm').addEventListener('click', openConfirm);
   $('btnHold').addEventListener('click', openHold);
@@ -3310,6 +3755,7 @@ a.btn{text-decoration:none}
     state.customer = ''; state.phone = ''; state.email = ''; state.vehreg = ''; state.rrn = ''; state.ownedMemo = '';
     state.memo = ''; state.deposit = 0; state.interim = 0; state.interimManual = false; state.discount = 0;
     state.recordId = null; state.recordStatus = null; state.regDoc = null;
+    resetColorsState();
     if($('fRegDoc')) $('fRegDoc').value = '';
     ensurePackage();
     syncInputs();
@@ -3464,7 +3910,7 @@ a.btn{text-decoration:none}
   document.addEventListener('keydown', function(e){
     if(e.key !== 'Escape') return;
     if(!$('printOverlay').hidden){ closePrint(); return; }
-    ['resultOverlay','promoteOverlay','holdOverlay','confirmOverlay'].some(function(id){
+    ['orderOverlay','resultOverlay','promoteOverlay','holdOverlay','confirmOverlay'].some(function(id){
       if(!$(id).hidden){ closeOverlay($(id)); return true; }
       return false;
     });
